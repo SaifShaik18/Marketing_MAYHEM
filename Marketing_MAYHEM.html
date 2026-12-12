@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Marketing Mayhem — You think you understand marketing? Prove it.</title>
+<meta name="description" content="Save failing campaigns, outsmart competitors, and discover your marketing instincts in this fast-paced strategy game.">
+<meta property="og:title" content="Marketing Mayhem">
+<meta property="og:description" content="3 game modes. 3 difficulty stages. Discover your marketing identity.">
+<meta name="theme-color" content="#0B0714">
+<style>
+:root{
+  --bg:#0B0714; --bg2:#17102B; --panel:rgba(255,255,255,.055); --panel2:rgba(255,255,255,.09);
+  --line:rgba(255,255,255,.12); --ink:#F5F1FF; --muted:#B9AECD; --faint:#8B7FA8;
+  --violet:#8B5CF6; --violet2:#A78BFA; --orange:#FB923C; --orange2:#F97316;
+  --good:#34D399; --bad:#F87171; --gold:#FBBF24;
+  --r:20px; --shadow:0 24px 60px rgba(0,0,0,.45);
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(1100px 600px at 85% -5%,rgba(139,92,246,.28),transparent 60%),radial-gradient(900px 520px at -10% 30%,rgba(249,115,22,.14),transparent 55%),linear-gradient(180deg,var(--bg),var(--bg2) 55%,var(--bg));color:var(--ink);font-family:var(--font);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--violet);color:#fff}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 72px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 0 8px}
+.brandmark{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.14em;font-size:13px}
+.brandmark .dot{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--violet),var(--orange2));display:grid;place-items:center;font-size:16px;box-shadow:0 8px 20px rgba(139,92,246,.45)}
+.topbar nav{display:flex;gap:8px;align-items:center}
+.chipbtn{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700}
+.chipbtn:hover{background:var(--panel2)}
+/* hero */
+.hero{padding:44px 0 8px;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(139,92,246,.16);border:1px solid rgba(167,139,250,.4);color:var(--violet2);font-size:12px;font-weight:800;letter-spacing:.16em;padding:7px 14px;border-radius:999px;text-transform:uppercase}
+h1{font-size:clamp(38px,7vw,68px);line-height:1.02;font-weight:950;letter-spacing:-.02em;margin:20px 0 6px;text-transform:uppercase}
+h1 .prove{display:block;background:linear-gradient(90deg,var(--violet2),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);font-size:clamp(16px,2.4vw,20px);line-height:1.55;max-width:540px;margin:14px 0 26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:none;border-radius:16px;font-weight:900;letter-spacing:.04em;transition:transform .15s ease,box-shadow .15s ease,background .15s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(135deg,var(--violet),var(--orange2));color:#fff;font-size:17px;padding:17px 30px;box-shadow:0 16px 36px rgba(139,92,246,.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 22px 44px rgba(249,115,22,.35)}
+.btn-ghost{background:var(--panel);border:1px solid var(--line);color:var(--ink);font-size:15px;padding:15px 24px}
+.btn-ghost:hover{background:var(--panel2)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.hero-meta{margin-top:18px;color:var(--faint);font-size:13.5px;font-weight:700;letter-spacing:.05em}
+.hero-visual{position:relative;height:380px}
+.float-card{position:absolute;background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.04));border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);backdrop-filter:blur(8px);animation:floaty 6s ease-in-out infinite}
+.float-card h4{font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:6px}
+.float-card .big{font-size:30px;font-weight:950}
+.fc1{top:6px;left:2%;transform:rotate(-3deg)}
+.fc2{top:120px;right:0;transform:rotate(2.5deg);animation-delay:1.2s}
+.fc3{bottom:18px;left:16%;transform:rotate(-1.5deg);animation-delay:2.1s}
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.mini-bars{display:flex;gap:5px;align-items:flex-end;height:34px;margin-top:4px}
+.mini-bars i{width:9px;border-radius:3px;background:linear-gradient(180deg,var(--orange),var(--violet));display:block}
+.pal{display:flex;gap:7px;margin-top:8px}
+.pal i{width:22px;height:22px;border-radius:7px;display:block;border:2px solid rgba(255,255,255,.25)}
+.thumb-mock{height:52px;border-radius:10px;background:linear-gradient(120deg,#312e81,#7c3aed 55%,#ea580c);display:grid;place-items:center;font-weight:900;font-size:13px;letter-spacing:.05em;margin-top:2px}
+/* challenge banner */
+.challenge{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:linear-gradient(120deg,rgba(139,92,246,.22),rgba(249,115,22,.16));border:1px solid rgba(167,139,250,.45);border-radius:var(--r);padding:20px 24px;margin:26px 0 0}
+.challenge p{font-size:16px;line-height:1.5}
+.challenge b{color:var(--orange)}
+/* sections */
+.section-label{margin:52px 0 6px;font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--violet2);text-transform:uppercase}
+h2{font-size:clamp(26px,4.5vw,38px);font-weight:950;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:8px 0 24px;font-size:16px;line-height:1.55;max-width:640px}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.mode-card{background:linear-gradient(170deg,rgba(255,255,255,.09),rgba(255,255,255,.035));border:1px solid var(--line);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:12px;transition:transform .2s ease,border-color .2s;box-shadow:var(--shadow)}
+.mode-card:hover{transform:translateY(-5px);border-color:rgba(167,139,250,.55)}
+.mode-art{height:118px;border-radius:16px;display:grid;place-items:center;position:relative;overflow:hidden}
+.mode-art .num{position:absolute;top:10px;left:14px;font-size:12px;font-weight:900;letter-spacing:.15em;opacity:.85}
+.mode-art svg{width:74px;height:74px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.4))}
+.art-drop{background:linear-gradient(135deg,#4c1d95,#7c3aed 55%,#c2410c)}
+.art-creator{background:linear-gradient(135deg,#831843,#db2777 55%,#f59e0b)}
+.art-brand{background:linear-gradient(135deg,#172554,#2563eb 55%,#8b5cf6)}
+.mode-card h3{font-size:21px;font-weight:950;line-height:1.2}
+.mode-card .desc{color:var(--muted);font-size:14.5px;line-height:1.55;flex:1}
+.stage-pills{display:flex;gap:7px;flex-wrap:wrap}
+.pill{font-size:11.5px;font-weight:800;letter-spacing:.06em;padding:6px 11px;border-radius:999px;border:1px solid var(--line);color:var(--faint);background:rgba(0,0,0,.25)}
+.pill.unlocked{color:var(--good);border-color:rgba(52,211,153,.45)}
+.pill.done{color:#0B0714;background:var(--good);border-color:var(--good)}
+.mode-card .btn{width:100%}
+/* how it works + skills */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.step .n{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--violet),var(--orange2));display:grid;place-items:center;font-weight:950;margin-bottom:12px}
+.step h3{font-size:17px;margin-bottom:7px}
+.step p{color:var(--muted);font-size:14.5px;line-height:1.55}
+.skillgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.skillchip{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-weight:800;font-size:14px;display:flex;gap:10px;align-items:center}
+.skillchip span{width:10px;height:10px;border-radius:50%;flex:none}
+/* generic screens */
+.screen{max-width:760px;margin:0 auto;padding-top:30px;animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.crumb{color:var(--faint);font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.progress{height:12px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin:14px 0 8px}
+.progress i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--violet),var(--orange));transition:width .45s ease}
+.progress-label{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;font-weight:700;margin-bottom:22px}
+.scenario{background:linear-gradient(160deg,rgba(139,92,246,.18),rgba(255,255,255,.04));border:1px solid rgba(167,139,250,.35);border-radius:var(--r);padding:22px 24px;font-size:17px;line-height:1.6;margin-bottom:20px}
+.scenario .tag{display:block;font-size:11px;font-weight:900;letter-spacing:.18em;color:var(--orange);text-transform:uppercase;margin-bottom:9px}
+.question{font-size:clamp(20px,3.4vw,27px);font-weight:900;line-height:1.3;margin-bottom:20px}
+.opts{display:grid;gap:12px}
+.opt{text-align:left;background:var(--panel);border:1.5px solid var(--line);color:var(--ink);border-radius:18px;padding:17px 19px;font-size:16px;line-height:1.5;font-weight:600;display:flex;gap:13px;align-items:flex-start;transition:border-color .15s,background .15s,transform .12s}
+.opt:hover:not(:disabled){border-color:var(--violet2);background:var(--panel2);transform:translateX(3px)}
+.opt .key{flex:none;width:30px;height:30px;border-radius:10px;background:rgba(139,92,246,.25);border:1px solid rgba(167,139,250,.4);display:grid;place-items:center;font-weight:950;font-size:14px;margin-top:1px}
+.opt.picked{border-color:var(--orange);background:rgba(249,115,22,.14)}
+.opt.best{border-color:var(--good);background:rgba(52,211,153,.13)}
+.opt:disabled{cursor:default;opacity:.92}
+.feedback{margin-top:20px;border-radius:var(--r);padding:20px 22px;border:1px solid var(--line);background:var(--panel);animation:rise .3s ease}
+.feedback.good{border-color:rgba(52,211,153,.5)}
+.feedback h3{font-size:17px;margin-bottom:7px}
+.feedback p{color:var(--muted);line-height:1.6;font-size:15.5px}
+.feedback .btn{margin-top:16px;width:100%}
+.stage-intro{text-align:center;padding-top:34px}
+.stage-badge{width:92px;height:92px;margin:0 auto 20px;border-radius:28px;display:grid;place-items:center;font-size:40px;font-weight:950;background:linear-gradient(135deg,var(--violet),var(--orange2));box-shadow:0 20px 44px rgba(139,92,246,.45)}
+.stage-intro h2{margin-bottom:12px}
+.stage-intro p{color:var(--muted);line-height:1.6;max-width:520px;margin:0 auto 8px}
+.stage-facts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0 28px}
+.comp-stat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+.comp-stat .box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center}
+.comp-stat .box .v{font-size:30px;font-weight:950;background:linear-gradient(90deg,var(--violet2),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.comp-stat .box .l{color:var(--muted);font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
+.unlock-note{display:flex;gap:12px;align-items:center;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.45);border-radius:16px;padding:15px 18px;margin-bottom:22px;font-weight:700;line-height:1.5}
+/* result */
+.result-head{text-align:center}
+.arch-badge{width:104px;height:104px;margin:6px auto 18px;border-radius:34px;display:grid;place-items:center;background:linear-gradient(135deg,var(--violet),var(--orange2));box-shadow:0 24px 50px rgba(249,115,22,.35);color:#fff}
+.arch-name{font-size:clamp(30px,6vw,46px);font-weight:950;letter-spacing:-.01em;text-transform:uppercase;line-height:1.1}
+.arch-tag{font-size:clamp(16px,2.6vw,20px);color:var(--orange);font-weight:800;margin:10px 0 14px;font-style:italic}
+.arch-desc{color:var(--muted);line-height:1.65;max-width:600px;margin:0 auto}
+.skillbars{margin:28px 0 6px;display:grid;gap:11px}
+.skillbar{display:grid;grid-template-columns:150px 1fr 44px;gap:12px;align-items:center;font-size:14px;font-weight:700}
+.skillbar .track{height:11px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+.skillbar .fill{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--violet2),var(--orange));transition:width .7s ease}
+.skillbar .pct{text-align:right;color:var(--muted)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+.mini-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.mini-card h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--violet2);margin-bottom:10px}
+.mini-card ul{list-style:none;display:grid;gap:8px}
+.mini-card li{line-height:1.5;font-size:15px;color:var(--ink)}
+.mini-card li::before{content:"▸ ";color:var(--orange);font-weight:900}
+.mini-card p{line-height:1.6;font-size:15px}
+.outcome{background:linear-gradient(140deg,rgba(139,92,246,.2),rgba(249,115,22,.12));border:1px solid rgba(167,139,250,.4);border-radius:var(--r);padding:22px;margin:14px 0 24px}
+.outcome h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);margin-bottom:9px}
+.outcome p{line-height:1.65;font-size:16px}
+.sharecard-box{display:grid;place-items:center;margin:26px 0}
+.sharecard-box canvas{width:min(320px,82vw);height:auto;border-radius:22px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.result-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 6px}
+.result-actions .wide{grid-column:1/-1}
+.jammie{margin-top:34px;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:26px;padding:28px;text-align:center}
+.jammie h3{font-size:clamp(20px,3.4vw,27px);font-weight:950;line-height:1.3}
+.jammie p{color:var(--muted);line-height:1.65;margin:12px auto 22px;max-width:560px}
+.jammie .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.foot{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:var(--faint);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#241739;border:1px solid rgba(167,139,250,.5);color:var(--ink);padding:14px 22px;border-radius:999px;font-weight:800;font-size:14.5px;box-shadow:var(--shadow);transition:transform .3s ease;z-index:50;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.hidden{display:none!important}
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:26px}
+  .hero-visual{height:300px;max-width:440px;margin:0 auto;width:100%}
+  .modes,.steps{grid-template-columns:1fr}
+  .skillgrid{grid-template-columns:1fr 1fr}
+  .two-col,.result-actions{grid-template-columns:1fr}
+  .skillbar{grid-template-columns:112px 1fr 40px;font-size:13px}
+  .comp-stat{grid-template-columns:repeat(3,1fr);gap:8px}
+  .comp-stat .box{padding:14px 8px}
+  .comp-stat .box .v{font-size:23px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brandmark"><span class="dot">M</span> MARKETING&nbsp;MAYHEM</div>
+    <nav aria-label="Quick actions">
+      <button class="chipbtn" id="btn-home" type="button">Home</button>
+      <button class="chipbtn" id="btn-reset" type="button">Reset progress</button>
+    </nav>
+  </header>
+  <main id="app" aria-live="polite"></main>
+  <footer class="foot">
+    <span>MARKETING MAYHEM · A fictional strategy game. Outcomes inside are invented for fun — real marketing still needs real evidence.</span>
+    <span>Made with <b style="color:var(--muted)">Jammie</b></span>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   CENTRAL CONFIG — edit these values in one place.
+   TODO(Jammie): replace JAMMIE_WAITLIST_URL with the official
+   waitlist URL when available. Do NOT invent one. Until then it
+   points to jammie.app so the button always goes somewhere real.
+   ============================================================ */
+const CONFIG = {
+  jammieWaitlistUrl: "https://www.jammie.app/",
+  jammieTag: "marketing-mayhem-launch",
+  gameName: "Marketing Mayhem",
+  madeWith: "Made with Jammie"
+};
+
+const SKILLS = {
+  cr:{label:"Creativity", color:"#F472B6"},
+  au:{label:"Audience Understanding", color:"#38BDF8"},
+  cv:{label:"Conversion Strategy", color:"#FB923C"},
+  br:{label:"Brand Consistency", color:"#A78BFA"},
+  tr:{label:"Trust Building", color:"#34D399"},
+  st:{label:"Strategic Thinking", color:"#FACC15"},
+  tn:{label:"Trend Awareness", color:"#F87171"}
+};
+const SKILL_KEYS = Object.keys(SKILLS);
+
+const MODES = {
+  dropshipping:{ num:"01", title:"DROPSHIPPING DISASTER", short:"Dropshipping Disaster",
+    desc:"Your product is getting attention. Your sales are nowhere to be found. Can you save the campaign?",
+    art:"art-drop", accent:"#A78BFA",
+    intro:"Northloop sells desk-comfort gear online. The ads get clicks — the checkout stays quiet. Every call you make moves real metrics. No pressure.",
+    icon:'<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 6 56 20v24L32 58 8 44V20L32 6Z" stroke="#fff" stroke-width="3.5"/><path d="M8 20l24 14 24-14M32 34v24" stroke="#fff" stroke-width="3.5"/><circle cx="48" cy="14" r="7" fill="#FB923C"/></svg>'},
+  creator:{ num:"02", title:"CREATOR'S BLIND SPOT", short:"Creator's Blind Spot",
+    desc:"Your content is good. Your audience keeps scrolling. Find the missing ingredient.",
+    art:"art-creator", accent:"#F472B6",
+    intro:"Maya makes fitness videos — 400K subscribers, flat growth, restless comments. Her craft is fine. Something subtler is broken. Find it, video by video.",
+    icon:'<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="6" y="14" width="52" height="38" rx="10" stroke="#fff" stroke-width="3.5"/><path d="M27 25l14 8-14 8v-16Z" fill="#fff"/><path d="M14 58h36" stroke="#FB923C" stroke-width="4" stroke-linecap="round"/></svg>'},
+  brand:{ num:"03", title:"BRAND IN CRISIS", short:"Brand in Crisis",
+    desc:"Your brand is losing its identity. Your AI is creating chaos. Restore consistency before everything falls apart.",
+    art:"art-brand", accent:"#A78BFA",
+    intro:"Lumen, a young skincare brand, let automation write everything — and now every post sounds like a different company. Customers are confused. Restore one voice.",
+    icon:'<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="24" stroke="#fff" stroke-width="3.5"/><path d="M32 8v48M8 32h48M16 17c7 5 24 5 32 0M16 47c7-5 24-5 32 0" stroke="#fff" stroke-width="3"/></svg>'}
+};
+const MODE_KEYS = Object.keys(MODES);
+const STAGES = {
+  easy:{label:"STAGE 1 · EASY", name:"Easy", count:5, blurb:"Instincts, hooks and first impressions. Trust your gut — then check it."},
+  medium:{label:"STAGE 2 · MEDIUM", name:"Medium", count:7, blurb:"Engagement vs conversion, trust, positioning and competitors. Trade-offs get real."},
+  hard:{label:"STAGE 3 · HARD", name:"Hard", count:10, blurb:"Budgets, segmentation and long-term consistency. This is where marketers are made."}
+};
+const STAGE_KEYS = ["easy","medium","hard"];
+
+const ARCHETYPES = [
+{id:"attention",name:"THE ATTENTION HACKER",tagline:"“If they didn't stop scrolling, nothing else matters.”",w:{tn:3,cr:2,au:1},
+ desc:"You understand the first two seconds better than anyone in the room. Hooks, thumbnails and pattern-interrupts are your native language — you know attention is earned before it is spent.",
+ strengths:["Hooks that stop the scroll in under two seconds","Reads trends early and rides them before they peak","Makes people feel something immediately"],
+ weaknesses:["Chases attention that doesn't convert","Fades fast when the trend moves on"],
+ instincts:"Two seconds. That's the whole game. Win the stop, then earn the stay.",
+ style:"Fast, reactive, thumb-stopping creative built for the feed.",
+ improve:"Pair every viral spike with a reason to stay: one clear next step, one proof point, one page that delivers what the hook promised.",
+ outcomes:{dropshipping:"Northloop's loop lamp video hits 2.1M views. This time the product page loads fast, shows the demo, and answers the top question — 4,800 lamps sell in nine days.",creator:"Maya's new thumbnail format triples click-through. One video about the mistake behind her own plateau becomes her most-shared clip ever.",brand:"Lumen's relaunch post breaks the feed — and, crucially, the caption sounds unmistakably like Lumen. People finally recognise the brand."}},
+{id:"trust",name:"THE TRUST BUILDER",tagline:"“Belief first. Transactions second.”",w:{tr:3,br:2,au:1},
+ desc:"You play the long game. Proof over promises, consistency over cleverness, honesty over hype. While others chase clicks, you build the asset that compounds: people believing you.",
+ strengths:["Proof and honesty over empty promises","Consistent voice people learn to recognise","Fixes trust leaks before they become crises"],
+ weaknesses:["Can under-invest in bold, fast creative","Analysis can slow down shipping"],
+ instincts:"People buy from people they believe. Earn belief, keep it, compound it.",
+ style:"Steady, credible, proof-led — built to be believed, not just seen.",
+ improve:"Trust keeps customers; attention gets them. Add one stronger hook to your honest content so more people ever reach the proof.",
+ outcomes:{dropshipping:"Northloop stops shouting discounts and starts showing real setups, real reviews and a real warranty. Sales grow slower — then keep growing.",creator:"Maya starts showing her actual process, flops included. Saves and loyal comments climb; brands begin paying for the trust, not just the reach.",brand:"Lumen admits the AI mess-up publicly and fixes it visibly. The apology post outperforms every launch post the brand ever ran."}},
+{id:"trend",name:"THE TREND HACKER",tagline:"“By the time it's obvious, it's too late.”",w:{tn:3,st:1.5,cr:1},
+ desc:"You live a week ahead of the feed. Sounds, formats and conversations surface on your radar while they're still underground — and you know how to bend them to a brand without breaking them.",
+ strengths:["Spots formats while they're still cheap to ride","Moves fast enough to be early, not late","Keeps content feeling current, not costume-y"],
+ weaknesses:["Trends can crowd out brand identity","Might ride a wave that offends or expires"],
+ instincts:"Timing is a strategy. Early beats perfect.",
+ style:"Timely, native, platform-fluent — made for this week's feed.",
+ improve:"Anchor trend-jacking to one brand idea that survives the trend. Ride the wave, but bring your own board.",
+ outcomes:{dropshipping:"Northloop jumps on an underground desk-setup sound three weeks before it peaks. Cost per sale drops by half while competitors pay double.",creator:"Maya's early adoption of a new short format doubles her reach — and she builds a series out of it before it saturates.",brand:"Lumen answers a viral conversation in its own voice within hours. The post feels current and unmistakably on-brand at once."}},
+{id:"architect",name:"THE BRAND ARCHITECT",tagline:"“One voice, everywhere, every time.”",w:{br:3,st:2,tr:1},
+ desc:"You think in systems. Voice, visuals, positioning — you build the brand so every post, ad and email reinforces the same idea. Chaos doesn't stand a chance against your guidelines.",
+ strengths:["One recognisable voice across every channel","Positioning that survives any campaign","Systems and standards that scale with teams and AI"],
+ weaknesses:["Can over-polish and under-ship","Consistency can edge out surprise"],
+ instincts:"A brand is a promise repeated until it's believed.",
+ style:"Structured, consistent, recognisable at a glance — in any feed.",
+ improve:"Leave one deliberate slot on-brand-but-unpolished: real humans, real moments. Systems scale trust; spontaneity scales love.",
+ outcomes:{dropshipping:"Northloop launches a tight creative system — one look, one voice, three angles. Every ad feels like family, and returning visitors finally convert.",creator:"Maya defines her series formats and her on-screen promise. New viewers 'get' her channel in one video instead of ten.",brand:"Lumen's brand bible lands: voice, visuals, banned phrases. AI output is checked against it — and suddenly every post sounds like Lumen."}},
+{id:"gambler",name:"THE CREATIVE GAMBLER",tagline:"“Safe creative is the riskiest thing here.”",w:{cr:3,tn:1.5,cv:1},
+ desc:"You swing. Wild concepts, strange formats, ideas nobody else would pitch — and enough of them land to matter. Your hit rate makes the whole portfolio look brave.",
+ strengths:["Original ideas that make people stop and look twice","Fast prototyping — test weird, keep winners","Energy that makes brands feel alive"],
+ weaknesses:["Swings can miss-expensively","Needs discipline to double down on hits"],
+ instincts:"Boring is invisible. Weird is memorable — if you measure it.",
+ style:"Bold, experimental, impossible to ignore — with data deciding what survives.",
+ improve:"Give every gamble a kill-switch and a winner-rule before you ship: what result scales it, what result buries it.",
+ outcomes:{dropshipping:"Northloop bets on a bizarre unboxing-from-inside-the-box ad. It flops twice, then the third swing becomes the brand's defining creative.",creator:"Maya tries a silent, fully-captioned workout video. It looks risky — it becomes her most-saved video of the year.",brand:"Lumen lets one deliberately unpolished customer post lead the campaign. It out-engages the polished hero film by 8x."}},
+{id:"strategist",name:"THE SILENT STRATEGIST",tagline:"“You won this before the first post.”",w:{st:3,br:1.5,tr:1},
+ desc:"Quiet, deliberate, three moves ahead. While everyone argues about today's post, you've already decided the quarter. Your advantage isn't volume — it's sequence.",
+ strengths:["Tests in the right order, learns the right lessons","Budgets follow evidence, not loudness","Plans that hold up when trends move"],
+ weaknesses:["Can over-plan and under-react","Quieter style can be mistaken for slow"],
+ instincts:"Sequence beats volume. The right second move explains the first.",
+ style:"Measured, sequenced, evidence-led — compounding quietly.",
+ improve:"Publish your reasoning. A visible strategy recruits the team (and the audience) faster than a silent one.",
+ outcomes:{dropshipping:"Northloop tests hooks before offers, offers before scale. By launch week every dollar lands on a proven angle — margin intact.",creator:"Maya rebuilds her upload calendar around retention data instead of trends. Watch time doubles without a single extra video.",brand:"Lumen sequences the fix: voice first, visuals second, automation last. Nothing scales until the foundation holds."}},
+{id:"engineer",name:"THE CONVERSION ENGINEER",tagline:"“Views are vanity. Carts are sanity.”",w:{cv:3,st:2,au:1},
+ desc:"You read funnels like blueprints. Every click has a next step, every page has one job, every rupee of budget has a reason. Currency in, revenue out — that's your love language.",
+ strengths:["Finds the exact step where money leaks","One page, one job, one clear action","Scaling decisions backed by unit economics"],
+ weaknesses:["Can optimise the journey and starve the story","Short-term ROAS can eat long-term brand"],
+ instincts:"Don't celebrate the click that doesn't become a customer.",
+ style:"Precise, measurable, funnel-first — creative with a job to do.",
+ improve:"Fund one brand-building asset per quarter with no immediate ROAS target. Future-you needs demand that isn't rented.",
+ outcomes:{dropshipping:"Northloop fixes speed, shipping clarity and one-button checkout. Same traffic, triple the orders — the ad was never the problem.",creator:"Maya links every video to one clear next step and tracks it. Sponsors renew because the action is measurable, not vibes.",brand:"Lumen's chaos cleanup ends with measurable targets per channel. Consistency stops being taste and becomes a KPI."}},
+{id:"storyteller",name:"THE STORYTELLER",tagline:"“Nobody shares specs. Everybody shares stories.”",w:{cr:2,au:2,tr:1.5},
+ desc:"You know what people actually care about. Characters, tension, payoff — you turn products and practices into narratives people repeat to their friends. That's the share button's favourite fuel.",
+ strengths:["Turns features into feelings people repeat","Understands the audience's real life, not just demographics","Stories that travel from post to conversation"],
+ weaknesses:["Story can crowd out the clear offer","Emotion without proof can stall at checkout"],
+ instincts:"Facts tell, feelings sell — stories get forwarded.",
+ style:"Emotional, character-led, built to be retold.",
+ improve:"End every story with one concrete proof and one simple action. Let the feeling open the door — then make walking through effortless.",
+ outcomes:{dropshipping:"Northloop switches from 'ergonomic lamp' to the story of one student's 2am study comeback. Shares triple; so do orders.",creator:"Maya tells the story behind her plateau instead of hiding it. That video gets quoted back to her for months.",brand:"Lumen replaces feature posts with founder-and-customer stories. The brand stops sounding like software and starts sounding like people."}},
+{id:"chaos",name:"THE CHAOS CREATOR",tagline:"“Rules are just suggestions with better PR.”",w:{cr:2,tn:2,cv:1.5},
+ desc:"You thrive where others see mess. Remixes, collisions, glorious rule-breaking — you turn chaos into content people can't stop watching, and somehow, buying.",
+ strengths:["Turns messes and mistakes into moments","Surprises that reset what a brand can sound like","Speed: ships the idea while others debate it"],
+ weaknesses:["Chaos can confuse more than it converts","Needs guardrails so the brand survives the fun"],
+ instincts:"Attention loves a beautiful mess. Just make sure it points somewhere.",
+ style:"Unpredictable, remix-fuelled, deliciously off-script.",
+ improve:"Add a compass: one sentence every chaotic post must still make true. Wild is wonderful — lost is not.",
+ outcomes:{dropshipping:"Northloop's 'wrong unboxing' chaos video breaks format rules — and the pinned comment quietly routes everyone to the fixed page.",creator:"Maya livestreams her worst workout and takes advice live. Chaotic, human, and her highest-shared stream ever.",brand:"Lumen publishes the AI blooper reel — labelled, honest, on-brand. The mess becomes the most human post of the year."}}
+];
+
+const q=(s,t,o)=>({s,t,o:o.map(a=>({x:a[0],w:a[1],f:a[2]}))});
+const QDROP={
+easy:[
+q("Northloop's lamp ads get clicks and comments — but almost no orders. The founder wants a funnier ad immediately.","Where do you look first?",[
+["At the landing page: does it load fast, and does it instantly answer 'why this lamp, why now?'",{cv:3,au:2},"Clicks are not the problem — the page after the click is. Message match and speed are the first suspects when attention doesn't convert."],
+["Remake the ad with a funnier actor and a trending sound",{cr:2,tn:2},"More entertainment may raise clicks, but the leak is after the click. A funnier ad sends more people to a page that doesn't close."],
+["Cut the price in half and shout the discount louder",{cv:1},"A discount can force a few sales, but it doesn't fix confusion or a slow page — and it quietly trains people to never pay full price."],
+["Post three times a day until something works",{cr:1,st:1},"Volume without diagnosis just repeats the same leak, faster."]]),
+q("The product page headline reads: 'PREMIUM QUALITY PRODUCT — BEST PRICE GUARANTEED'.","Which headline earns the click-after-the-click?",[
+["'A lamp that ends 2 a.m. eye-strain — glare-free, in one tap.'",{au:3,cr:2},"Specific benefit + specific moment. It tells a tired student exactly why this page exists — in her words, not the factory's."],
+["'Premium quality product at the best price guaranteed'",{cv:1},"Every store claims this. Generic claims are invisible claims — they give the brain nothing to hold on to."],
+["'LIMITED OFFER!!! HURRY!!! 50% OFF ENDS SOON'",{cv:1,tn:1},"Urgency without a reason reads as noise — and trains people to ignore your next real deadline."],
+["'As seen all over the internet'",{tr:1},"Vague social proof nobody can verify. Specifics persuade; adjectives decorate."]]),
+q("Comments keep asking 'How many days for delivery?' and 'COD available?' Nobody has answered in two days.","What's your move?",[
+["Ignore them — the FAQ page has the answers",{st:1},"Answers nobody can find might as well not exist. Unanswered buying questions are abandoned orders waiting to happen."],
+["Buy followers to look bigger and busier",{tn:1},"Inflated numbers don't answer a delivery question. They just make the silence look more suspicious."],
+["Pin delivery + COD info on the post and reply fast, in person",{tr:3,cv:2},"These are buying questions, not chatter. A fast, human answer at the exact moment of doubt is often the sale."],
+["Reply with a discount code to distract them",{cv:1},"A coupon doesn't answer 'will it arrive before my exam?' Solve the actual doubt, then sell."]]),
+q("A competitor launches the identical lamp for ₹200 less — and their ads are everywhere.","How do you respond?",[
+["Slash your price to match and add 'CHEAPEST EVER' banners",{cv:1},"Matching price starts a race you can only win by dying. You also just told loyal buyers their last purchase was overpriced."],
+["Copy their best ad, word for word, but cheaper",{tn:1},"Now you're an echo with a discount. Echoes don't build a reason to choose you tomorrow."],
+["Don't race. Add a warranty, a real demo and a use-case they can't copy",{br:3,st:2},"Differentiation beats discounting. Proof and risk-reversal give people a reason that survives the next price cut."],
+["Pretend the competitor doesn't exist",{st:1},"Silence can work — but only if your own offer already gives a clear reason to stay. Right now it doesn't."]]),
+q("Your first ad: 300 clicks, zero sales in 48 hours. The team is panicking.","What's the smartest first response?",[
+["Immediately triple the budget — the algorithm needs more data",{st:1},"More budget into an unproven page just buys a bigger, more expensive disappointment."],
+["Check page speed, price clarity and whether the headline matches the ad",{cv:3,st:2},"300 clicks with zero sales is a loud signal: the promise and the page disagree, or the page is too slow to keep anyone. Fix the seam first."],
+["Change the ad's background colour to orange",{cr:1},"Colour tweaks are decoration on a structural problem. Diagnose before you repaint."],
+["Give up on this product and pick a new one",{cr:1},"One ad is a datapoint, not a verdict. Quitting this fast means you'll never learn what actually sells."]])],
+medium:[
+q("CTR is healthy at 3.8%, but only 0.4% of clicks buy. The ad is doing its job; something downstream isn't.","Where's the leak most likely — and what do you check first?",[
+["The landing page: speed, shipping cost surprise, too many steps",{cv:3,st:2},"Classic funnel leak. Check the exact moment people bounce — a surprise shipping charge at checkout kills more campaigns than bad creative ever will."],
+["The ad's thumbnail brightness",{tn:1,cr:1},"CTR is already fine. Brightening the door won't help if the room behind it is broken."],
+["Your posting time",{tn:1},"Timing nudges clicks. It doesn't explain a 90%+ drop between click and purchase."],
+["Competitor prices, daily",{au:1,st:1},"Worth knowing, but a healthy CTR with near-zero conversion usually points inside your own funnel first."]]),
+q("Every sale only happens with a 40% discount code. Full-price sales are nearly zero.","What do you test next?",[
+["Bigger discounts — 60% usually moves the needle",{cv:1},"Deeper discounts dig the hole deeper: margin dies and customers learn full price is for fools."],
+["Remove all codes and hope",{st:1},"Cold turkey without giving value a new shape just stops the only thing that was working."],
+["Test a bundle / value-stack at full price instead of a naked discount",{st:3,br:2,cv:2},"Bundles raise perceived value without torching your price anchor. You stop training discount-hunting and start training basket-building."],
+["Hide the price until checkout",{tr:1},"Surprise pricing feels like a trap. People who feel trapped don't come back — and they warn others."]]),
+q("Retargeting gives the cheapest ROAS in the account, so budget keeps shifting there. Prospecting is now starved.","What's the risk — and your fix?",[
+["None. Cheap sales are cheap sales, always move budget there",{cv:1},"Retargeting harvests demand others created. Starve the top of funnel and next month there's nobody left to retarget."],
+["Cap retargeting share and protect a prospecting budget that feeds it",{st:3,cv:2},"Retargeting is a harvest, not a farm. Keep seeding new audiences so the cheap pool refills instead of drying up."],
+["Kill retargeting entirely",{st:1},"Overcorrection. Warm audiences genuinely convert better — the sin is letting them eat the whole budget."],
+["Retarget everyone who ever saw anything, forever",{cv:1},"Stale pools waste spend and annoy people who already bought. Frequency needs a cap and an expiry."]]),
+q("The store has almost no reviews. Ads drive traffic, but shoppers hesitate at the final step.","What's the most honest way to fix trust?",[
+["Write ten glowing reviews yourself — everyone does it",{tr:1},"Fake reviews are borrowed trust you're not entitled to. One screenshot exposes you and the debt comes due publicly."],
+["Import five-star reviews from another marketplace",{tr:1},"Reviews for a different seller, different service, different product. Borrowed proof is still fake proof."],
+["Ask real buyers for honest reviews after delivery — photos welcome, ratings untouched",{tr:3,au:2},"Real, imperfect, verifiable proof. Even a 4-star 'delivery took a day extra, lamp is great' builds more trust than ten perfect strangers."],
+["Add a '10,000 happy customers' badge with no source",{tr:1},"Unverifiable numbers are the first thing skeptics check. Show the receipts or don't make the claim."]]),
+q("The winning ad's CTR has slid for nine straight days. Same creative, same audience.","What's happening — and what do you do?",[
+["Increase budget to compensate for the slide",{cv:1},"Feeding a tiring ad more money just tires more people, expensively."],
+["Refresh the angle and hook — same product, new first three seconds",{cr:2,tn:2},"This is creative fatigue. People aren't bored of the lamp; they're bored of that opening. New angle, same proven product."],
+["Lower the price again",{cv:1},"A price cut doesn't fix boredom, and it spends margin to disguise a creative problem."],
+["Wait for the algorithm to recover on its own",{st:1},"Fatigue doesn't self-heal. Every day of waiting is a day of paying premium prices for shrinking attention."]]),
+q("Orders look fine, but 22% of COD shipments return undelivered. Couriers are furious.","How do you attack returns without killing sales?",[
+["Ban COD completely, today",{cv:1},"COD is how much of your market trusts first orders. Banning it might fix returns by removing the customers."],
+["Blame the courier and switch vendors weekly",{st:1},"Vendor-hopping treats a symptom. Most returns are born at order-confirmation, not on the truck."],
+["Confirm every order by call/WhatsApp, pin the address, and remove the vaguest ads",{cv:3,st:2},"Returns usually start with fake or fuzzy orders. A quick confirmation + clear expectations filters junk orders before they cost a round trip."],
+["Charge a 'return fee' in the ads",{tr:1},"Announcing penalties before the first purchase poisons the first impression. Fix confirmation first; fees are a last resort."]]),
+q("Diwali traffic is exploding. The founder wants to triple ad spend overnight 'while it's hot'.","What's the disciplined play?",[
+["Triple it. Festive demand forgives everything",{tn:2,cv:1},"Festive demand is real, but a 3x jump breaks learning, delivery promises and margins all at once."],
+["Spend nothing extra — play it safe",{st:1},"Safety has a cost too: peak demand is exactly when your proven angles pay best."],
+["Scale in controlled steps, watching cost-per-order and delivery timelines daily",{st:3,cv:2},"Hot demand rewards readiness, not recklessness. Step up while the economics hold; pause the moment they don't."],
+["Copy the competitor's entire festive campaign",{br:1,tn:1},"Their campaign was built for their offer and margin. Borrowed clothes rarely fit your economics."]])],
+hard:[
+q("A video goes mega-viral: 4 million views, CAC looks amazing — but profit per order is negative after shipping and returns.","The video 'worked'. What now?",[
+["Scale it harder — virality fixes unit economics eventually",{cv:1},"Virality doesn't fix arithmetic. More negative-margin orders just lose money at a glorious scale."],
+["Pause scaling; fix the economics (bundle, shipping threshold, returns) before spending on reach",{cv:3,st:3},"Attention was never the bottleneck — margin is. Raise basket size or cut per-order losses, then the same views become profit."],
+["Raise prices 40% overnight to match",{cv:1},"A sudden 40% hike kills the exact impulse the video created and invites angry comments under your biggest post ever."],
+["Delete the video before it does more damage",{cr:1},"The attention is valuable; the offer behind it is broken. Fix the offer, keep the asset."]]),
+q("You sell one generic message to everyone. Students, offices and gamers all scroll past.","What's your segmentation move?",[
+["One message, louder, for everyone",{cr:1},"Louder generic is still generic. Volume can't substitute for relevance."],
+["Split the landing experience by use-case: study, work desk, gaming setup",{au:3,cv:2},"Same lamp, three different promises. Each segment gets the reason that was written for them — conversion follows recognition."],
+["Stop selling to two segments and only chase students",{st:1},"Focus can work if students are your best margin — but 'the loudest segment' isn't automatically the most profitable one."],
+["Add more discount codes per segment",{cv:1},"Discounts don't create relevance. They just make irrelevant offers cheaper."]]),
+q("Last-click attribution says video ads 'do nothing' — they almost never get the final click. The CFO wants to cut them.","How do you defend (or judge) video properly?",[
+["Agree and cut video — last click is the only truth",{cv:1},"Last-click is a measurement habit, not a law of nature. It systematically undervalues everything that starts journeys."],
+["Run a holdout/geo test: compare markets with and without video",{st:3,cv:2},"Don't argue attribution theory — run an experiment. If sales dip where video went dark, video was working all along."],
+["Double video budget to prove the CFO wrong",{cr:1},"Spending more to win an argument is how budgets die. Evidence first, emotion later."],
+["Switch all attribution to first-click instead",{st:1},"First-click just moves the blindness to the other end. Experiments beat attribution swaps."]]),
+q("70% of traffic is mobile. The page takes 7 seconds on a mid-range phone. Desktop converts 3× better.","Budget decision time. Ads team vs page team?",[
+["More ads — traffic will eventually overwhelm the problem",{cv:1},"Pouring traffic into a slow page is pouring water into a leaking bucket, then buying a bigger bucket."],
+["Fix mobile speed and checkout friction before buying another click",{cv:3,au:2},"Your best 'new ad' is a 2-second page. Most of your buyers are on phones; meet them there."],
+["Tell mobile users to use a laptop",{au:1},"Customers will not do your homework. They'll just buy from the store that loads."],
+["Compress one hero image and call it done",{st:1},"One image rarely moves 7s to 2s. Speed is a system: hosting, scripts, fonts, checkout steps."]]),
+q("You have budget for 10 ad variants. The intern wants 20 tiny variations of the same video.","How do you structure the test?",[
+["Twenty micro-variants; the algorithm will find a winner",{cr:1,st:1},"Twenty near-identical variants split your budget into statistical noise. You'll crown a random winner and learn nothing."],
+["Three meaningfully different concepts, tested cleanly, budget concentrated",{st:3,cr:2},"Fewer, bolder hypotheses. Each variant differs in ONE big idea — hook, angle or proof — so the result teaches you something."],
+["No testing — just pick the one the founder likes",{st:1},"Founder taste is a hypothesis, not evidence. Sometimes it's brilliant; you still won't know why."],
+["Test until one variant hits 10× ROAS by luck",{cv:1},"Chasing a lucky outlier with tiny samples manufactures false confidence at scale."]]),
+q("Only 11% of buyers ever buy again. The founder wants blanket 'WE MISS YOU 20% OFF' emails every week.","Better retention play?",[
+["Weekly discount blasts — revenue is revenue",{cv:1},"Weekly discounts train waiting and torch margin. Loudness is not loyalty."],
+["Fix post-purchase: honest delivery updates, setup tips, a reason to return when the bulb ages",{tr:3,cv:2},"Repeat buying is usually earned in the week after delivery, not shouted a month later. Help first, offer second."],
+["Spend the retention budget on more prospecting ads",{st:1},"Acquiring strangers while buyers leak is filling a bath with the plug out. Retention is almost always cheaper."],
+["Launch a subscription for a lamp nobody consumes",{st:1},"Subscriptions fit consumables. Forcing one here creates resentful subscribers, not loyal ones."]]),
+q("A mega-influencer offers to post your lamp to 8M followers — for a fee bigger than your monthly revenue, sales link included.","Sign?",[
+["Sign instantly. 8M eyeballs can't be wrong",{tn:2,cv:1},"Eyeballs are not buyers. Untargeted reach at mega prices is how small brands fund big influencers' holidays."],
+["Decline; test five smaller creators whose audiences actually buy desk gear",{st:3,au:2},"Fit beats fame. Five niche creators whose followers trust them will out-sell one giant every time — and teach you more."],
+["Ask the influencer to post for free 'exposure'",{tr:1},"Exposure doesn't pay rent, and the relationship starts with resentment. Negotiate fairly or walk away."],
+["Sign but hide the fee from the finance team",{st:1},"Budgets discovered in secret get discovered in public. Bad idea, worse bookkeeping."]]),
+q("Margins are thin. Supplier costs rose. Options: raise price, shrink the 'free shipping' promise, or quietly reduce quality.","What's defensible?",[
+["Quietly reduce quality — nobody will notice",{tr:1},"Users notice. Reviews notice louder. One quality scandal costs more than years of margin saved."],
+["Raise perceived value first (bundle, warranty, better content), then test a modest price rise",{st:3,cv:2},"People pay more when the reason is visible. Earn the right to charge, then charge it — gently, with proof."],
+["Keep price, eat the loss, hope volume saves you",{cv:1},"Hope is not a pricing strategy. Volume at negative margin is just faster losses."],
+["Hide shipping costs until the last screen",{tr:1},"Checkout ambushes create exactly the anger and returns you're trying to avoid."]]),
+q("Privacy changes are weakening ad tracking. Your targeting precision is fading.","Strategic response?",[
+["Buy sketchy 'lookalike data' from unknown brokers",{tr:1},"Sketchy data is a compliance and trust landmine. Short-term targeting, long-term liability."],
+["Build first-party value: opt-in email/SMS your buyers actually want, with honest reasons",{tr:3,st:2},"When rented reach-your-audience gets fuzzier, owned audiences you earned become gold. Consent is the asset."],
+["Stop advertising until tracking comes back",{st:1},"Tracking isn't coming back. Waiting is a slow exit disguised as patience."],
+["Track users harder with fingerprinting tricks",{tr:1},"Dark patterns get darker consequences. Trust lost here is expensive to rebuy."]]),
+q("One platform drives 92% of sales. One policy change — or one locked account — ends the business.","What's your resilience move?",[
+["Double down. The platform is working, don't fix what's not broken",{st:1},"92% dependence isn't a strategy; it's a single point of failure wearing a growth chart."],
+["Diversify: email/SMS list, a second channel, and content you own",{st:3,tr:2},"Owned channels can't be policy-changed away overnight. Build the audience you keep, not just the one you rent."],
+["Move everything to a new platform this week",{tn:1},"Panic migration burns the audience you have. Diversify gradually, from strength."],
+["Buy followers on three platforms to 'diversify'",{tn:1},"Followers you bought aren't an audience. They're a number with good PR."]])]
+};
+const QCRE={
+easy:[
+q("A new video gets 2,000 views in hour one — then flatlines. Title: 'My Morning Routine!'.","What's the most likely culprit?",[
+["The upload time — try 3 a.m. next",{tn:1},"Timing nudges distribution; it rarely explains a dead video whose promise was invisible from the start."],
+["The title promises nothing. Nobody knows why to click",{au:3,cr:2},"'Morning routine' is a diary entry, not a reason. Strong titles make a specific promise a specific viewer can't resist."],
+["Viewers are jealous of your routine",{au:1},"Envy doesn't drive clicks. Curiosity, stakes and a clear payoff do."],
+["The video needed more hashtags",{tn:1},"Hashtags don't rescue a weak promise. The click decision happens on title + thumbnail, in one glance."]]),
+q("Maya's thumbnail shows her smiling, holding a dumbbell, text: 'FULL WORKOUT'. CTR: 2.1%.","First fix?",[
+["Add more text so it says everything",{cr:1},"Thumbnails are read at postage-stamp size, mid-scroll. More words = less readable = fewer clicks."],
+["Make the thumbnail promise a specific tension — and readable in one glance",{cr:3,au:2},"One face, one emotion, three words max. 'The mistake killing your gains' beats 'FULL WORKOUT' because it opens a loop people need to close."],
+["Copy the biggest fitness creator's exact thumbnail style",{tn:1,br:1},"Imitation borrows their recognition, not yours. Audiences click the face they know and the promise they feel."],
+["Remove the thumbnail text entirely",{cr:1},"Pure image can work — but only if the image itself tells a story. A smile doesn't."]]),
+q("The first 30 seconds are her channel intro, logo sting and 'hey guys welcome back'. Retention craters by 0:45.","What changes Monday?",[
+["Nothing — loyal fans love the intro",{au:1},"Loyal fans aren't the growth problem. New viewers decide in seconds, and the intro spends those seconds on you, not them."],
+["Open on the payoff/mistake first; brand intro moves to minute one, after the hook",{au:3,cr:2},"Front-load value. Earn the next minute before asking for loyalty. Branding still happens — right after you've proved the video deserves it."],
+["Make the logo sting louder and longer",{cr:1},"Louder isn't sooner. The problem isn't the intro's volume; it's the intro's timing."],
+["Start every video with a 20-second ad read",{cv:1},"Monetising minute zero before delivering value is how channels train people to leave at minute zero."]]),
+q("A commenter writes: 'This changed how I train. Broke my plateau after 8 months. Thank you.' Maya wants to reply 'thanks!!'.","Better instinct?",[
+["Pin that comment and ask her what almost stopped her — that's tomorrow's video",{au:3,tr:2},"Comments like this are free research: a real problem, in real words, from a real viewer. Mine it, don't just like it."],
+["Heart emoji and move on",{au:1},"Warm, but wasted. The best video ideas on the internet are sitting in your comments right now."],
+["Hide comments that make you look bad later",{tr:1},"Selective visibility is how trust dies quietly. Engage with the hard ones honestly."],
+["Turn on follower-only comments to keep things positive",{tr:1},"Locked comments protect feelings and kill discovery. Growth needs the open, messy room."]]),
+q("Her editing is gorgeous — colour-graded, smooth transitions, cinematic B-roll. Watch time is still shrinking.","What's the likely diagnosis?",[
+["The polish is hiding a weak story. Pretty footage of nothing is still nothing",{cr:3,au:2},"Production value can't carry a video with no tension, progress or payoff. People watch transformations, not cinematography reels."],
+["Send the editor to film school",{cr:1},"The edit isn't the ceiling; the idea is. Better craft on a empty promise is still empty."],
+["Post longer videos so there's more to watch",{st:1},"Length isn't depth. A tight 9 minutes beats a padded 22 every time."],
+["Nothing — subscribers will watch eventually",{au:1},"Algorithms and humans vote early. 'Eventually' rarely arrives."]])],
+medium:[
+q("CTR is 9% — excellent. But average view duration is 31% of a 14-minute video.","Diagnosis and fix?",[
+["Great thumbnail! Make videos longer to balance it",{st:1},"Length isn't the issue; the drop-off point is. Find where people leave and fix what's missing there."],
+["The title promises something the video doesn't deliver early",{au:3,st:2},"A strong thumbnail buys a click; only an honest opening keeps it. If the payoff isn't visible fast, viewers feel tricked and leave."],
+["Viewers have short attention spans nowadays",{au:1},"Blaming the audience is surrender. Other channels hold attention with the same humans — their openings differ."],
+["Add mid-roll ads every 2 minutes to catch more views",{cv:1},"More interruptions don't fix a leaky opening; they just give people more exits."]]),
+q("Thumbnails A/B test: Version A (shocked face) wins CTR. Version B (calm, accurate) loses CTR but viewers who click stay twice as long.","What do you choose?",[
+["A, always. CTR is the only number on thumbnails",{tn:2},"CTR-only thinking optimises the click and ignores the betrayal after it. Shock faces earn clicks and spend trust."],
+["B — the honest promise keeps viewers, and watch time compounds",{tr:3,st:2},"Satisfied viewers finish, subscribe and return. One honest thumbnail beats a clickbait tax paid in reputation every upload."],
+["Randomise per video and never learn anything",{st:1},"Testing without a decision rule is just producing content with extra steps."],
+["C — no thumbnail, title only",{cr:1},"Titles alone rarely win a visual feed. You'd be unarmed in a thumb war."]]),
+q("Shorts explode: 900K views. Long-form barely moves. Subs from Shorts almost never watch full videos.","Strategy?",[
+["Abandon long-form. Shorts are the whole game now",{tn:2,st:1},"Shorts are a discovery engine, not a home. Channels that only chase them rent attention that evaporates tomorrow."],
+["Use Shorts as the trailer: every Short ends with a reason to watch the full video",{st:3,au:2},"Discovery on Shorts, depth on long-form, loyalty in the community. Each format does the job it's best at."],
+["Post the same full video chopped into 40 Shorts",{cr:1},"Chopped content rarely works as native Shorts — hooks get amputated and nothing gets finished."],
+["Beg Shorts viewers to subscribe harder",{au:1},"Begging doesn't bridge formats. A narrative bridge — 'part 2 is the full workout' — does."]]),
+q("A brand offers ₹80,000 for a 60-second integration inside a video about home workouts. The product is a miracle detox tea.","Maya should…",[
+["Read the script exactly as written — a deal's a deal",{tr:1},"Her audience came for fitness honesty. A scripted detox plug spends months of trust in 60 seconds."],
+["Decline — or accept only with honest framing she controls, and disclose clearly",{tr:3,br:2},"Trust is the inventory sponsors rent. Protecting it is protecting every future deal, not just this one."],
+["Take the money and quietly hope nobody notices",{cr:1},"Somebody always notices. Comments remember what creators hope people forget."],
+["Charge double because they seem desperate",{cv:1},"Pricing by desperation poisons the negotiation and the audience both. Price by value and fit instead."]]),
+q("Comments flood in: 'Why do you only post for beginners now? I want advanced stuff.' Long-time viewers feel abandoned.","How does she respond without losing either group?",[
+["Ignore them — beginners are where growth is",{au:1},"Your earliest fans are your distribution. Alienating them to chase beginners trades loyalists for maybes."],
+["Alternate formats: beginner-friendly entries that still reward advanced viewers with depth layers",{au:3,br:2},"Design videos with a front door for beginners and a basement for advanced viewers. Nobody has to feel locked out."],
+["Apologise and quit the beginner content tonight",{st:1},"Whiplash pleases nobody. Serve both audiences with structure, not flip-flops."],
+["Poll followers and obey the loudest 12 people",{au:1},"The loudest commenters are rarely the audience. Listen, weigh, then decide like an editor."]]),
+q("One format reliably brings sponsors. It's also the format she secretly hates making — viewers can tell.","What's the sustainable call?",[
+["Keep filming it misery-first; rent is rent",{cr:1},"Audiences smell resentment through the screen. Forced content decays in quality and eventually in revenue too."],
+["Renegotiate: evolve the sponsored format toward something she can actually enjoy making",{br:3,st:2},"Sustainable sponsorships evolve with the creator. One honest conversation beats a slow, visible burnout."],
+["Fake enthusiasm harder",{tr:1},"Performed joy is the fastest way to look like an ad with a person attached."],
+["Quit all sponsorships forever",{st:1},"The format is the problem, not the category. Fix the format; keep the income model."]]),
+q("A rival copies Maya's series format exactly — same title structure, same thumbnail style — and grows faster for a month.","Maya's move?",[
+["Copy their copy back, faster",{tn:1},"A race to imitate ends with two channels and no identity. She's the original; she can afford to be the source, not the echo."],
+["Double down on the parts nobody can copy: her voice, her relationship with viewers, her honest process",{br:3,au:2},"Formats get copied in a week. Trust and personality don't. Lean into the moat that's actually defensible."],
+["Call them out publicly in a rant video",{tr:1},"Drama gives the rival free reach and makes Maya look rattled. Competitors feed on attention; starve the feud."],
+["Abandon the format entirely",{cr:1},"Running from a copycat teaches everyone — including you — that your good ideas belong to whoever shouts loudest."]])],
+hard:[
+q("Analytics: new viewers binge one topic, then vanish. Returning viewers watch everything. Growth has stalled at 400K.","What's the structural diagnosis?",[
+["Post more often — frequency fixes everything",{st:1},"More of the same is not a strategy. The leak is between 'found one good video' and 'stayed for the channel'."],
+["Build series and playlists that turn one-video visitors into channel regulars",{st:3,au:2},"Discovery brings tourists; series make residents. Give new viewers a next video that obviously continues the story."],
+["Buy subscribers to break the plateau",{tn:1},"Fake numbers inflate the denominator and poison the algorithm's understanding of your real audience."],
+["Change niches completely",{cr:1},"A pivot might work — but with a loyal returning core, you're abandoning your strongest asset to chase a guess."]]),
+q("Engagement (likes/comments) is up 40%. Revenue is flat. Brand deals aren't growing.","What metric is she hiding behind?",[
+["None — engagement is revenue, just delayed",{cv:1},"Delayed by how much, exactly? Engagement that never converts to action is a compliment, not a business."],
+["Engagement is vanity until it connects to an action: clicks, saves with intent, purchases, renewals",{cv:3,st:2},"Measure the chain from attention to action. If likes rise while actions don't, the content entertains but doesn't move people."],
+["Post more engagement bait to fix revenue",{tn:1},"Bait raises the vanity metric and lowers the real one. The gap widens; the business doesn't."],
+["Lower sponsor prices to win more deals",{cv:1},"Discounting into flat revenue just makes flat revenue cheaper. Fix the value story instead."]]),
+q("A 22-minute video could be a tight 9 minutes. The padding is sponsor reads, long intros and recap montages.","Editor's instinct?",[
+["Pad more — longer videos earn more ad revenue",{cv:1},"Watch-time revenue rewards videos people finish. Padded videos get abandoned, and abandoned videos earn less of everything."],
+["Cut to the bone: every minute must earn its place or it goes",{st:3,cr:2},"Respecting viewers' time is a growth strategy. Tighter videos get finished, shared and rewatched — the metrics that actually pay."],
+["Keep padding; viewers are background-noise watchers anyway",{au:1},"Some are. But the viewers who choose you deliberately — the ones who buy and renew — leave when they feel padded."],
+["Split it into three videos to triple the count",{cr:1},"Fragmenting to inflate counts trains the algorithm that your videos don't hold people. Depth beats fragments."]]),
+q("Platform announces a new format it wants to push: interactive polls inside videos. Early adopters get boosted reach.","How should Maya treat her options?",[
+["Bet the channel on it immediately — boosts are free money",{tn:2,st:1},"Platform boosts are invitations, not guarantees. Channels built on one boost die when the boost ends."],
+["Run a small, cheap experiment: one video with polls, judged on watch-time and comments — not the boost itself",{st:3,tn:2},"Test the format on its merits with a kill rule. If viewers engage more, scale it; if they just use the boost, drop it."],
+["Ignore it. Real creators don't chase platform features",{br:1},"Pride disguised as strategy. Platforms shape discovery; refusing to even test is how channels fossilise."],
+["Make every video a poll-farming exercise",{cr:1},"Optimising for the feature instead of the viewer produces content nobody remembers next month."]]),
+q("Her best-performing video ever is a rant she regrets — inaccurate claims, posted in anger. It's still gaining views.","Ethical + strategic call?",[
+["Leave it. Views are views, regret is private",{tr:1},"Inaccurate claims gaining reach is a trust debt compounding daily. The algorithm will happily let her pay it later, publicly."],
+["Correct it visibly: pinned comment + follow-up video owning the mistake, then keep the original with context",{tr:3,br:2},"Public correction converts a liability into proof of integrity. Audiences forgive mistakes; they don't forgive being misled."],
+["Delete it silently at midnight",{st:1},"Silent deletion looks like a cover-up when screenshots surface — and they always surface."],
+["Double down — the rant format clearly 'works'",{cr:1},"Outrage works until it doesn't, and the bill arrives as advertiser flight and audience churn."]]),
+q("Sponsors want her to promise 'guaranteed 1M views' in contract. She can't control the algorithm.","Her clause should say…",[
+["Guarantee the views. Confidence sells",{cv:1},"Promising an algorithm's output is selling weather. The first flop becomes a refund fight and a reputation story."],
+["Promise process and placement (what she controls); report reach honestly, price on past performance bands",{st:3,tr:2},"Sell what's actually hers: the audience, the craft, the placement. Honest bands protect both sides and renew better."],
+["Refuse all performance conversation",{br:1},"Sponsors deserve some accountability. Refusing to discuss outcomes reads as hiding. Bands are the middle path."],
+["Guarantee views but quietly buy bot traffic to hit them",{tr:1},"Fraud with extra steps. Sponsors detect it, platforms punish it, and the channel pays for years."]]),
+q("Data shows viewers over 45 watch longest and buy most — but she designs everything for 18–24 because 'that's YouTube'.","What's the expensive assumption?",[
+["None — demographics are demographics",{au:1},"Platform-level averages are not her audience. Her actual watchers, buyers and loyals are telling a different story."],
+["Serve the audience she has: clearer text, steadier pacing, topics her real core values",{au:3,st:2},"Building for the audience in the analytics instead of the audience in the pitch deck is how small channels quietly win."],
+["Fire viewers over 45 by making content younger",{cr:1},"Deliberately alienating her best customers to chase a stereotype is expensive cosplay."],
+["Hide the older audience from sponsors",{tr:1},"Misrepresenting demographics poisons deals. An older, buying audience is a selling point, not a secret."]]),
+q("A livestream idea: live-react to viewers' form checks. High effort, unpredictable, zero script insurance.","Go / no-go logic?",[
+["No — anything unscripted is risk without reward",{cr:1},"Unscripted is where trust and moments are born. 'No risk' is how feeds become interchangeable."],
+["Pilot one stream with clear guardrails, judge it on saves, clips and returning viewers — not just live peak",{cr:3,st:2},"Live rewards authenticity in ways edited video can't. Pilot small, measure what matters, then decide."],
+["Livestream daily forever because live is hot",{tn:1},"Hot formats burn creators out at industrial speed. Frequency needs evidence, not FOMO."],
+["Pre-record it and pretend it's live",{tr:1},"Fake-live is a trust violation with a countdown timer. Audiences detect it, and they remember."]]),
+q("She's tempted to post daily Shorts remixing her old videos with captions auto-generated and errors left in.","Smart play?",[
+["Auto-post everything. Volume wins, quality is elitist",{tn:2},"Volume of sloppy assets taxes the brand. Errors in captions read as carelessness about the audience, because they are."],
+["Curate: repurpose only clips with real standalone value, fix captions, end each with a bridge to the full video",{st:3,au:2},"Repurposing should feel like a gift, not a warehouse dump. Quality bars protect the main channel's reputation."],
+["Never repurpose. Old content is dead content",{cr:1},"Your archive is an asset. New viewers haven't seen it — edited well, it discovers for you while you sleep."],
+["Repost competitors' clips with her watermark",{tr:1},"Stolen reach is a loan shark. The takedown and the reputation bill arrive together."]]),
+q("Quarterly review: reach up, subscribers up, but revenue per thousand views down 30%. The team celebrates reach.","What's the honest headline?",[
+["'Reach is up — revenue will follow eventually'",{cv:1},"Revenue per view falling while reach rises means each new viewer is worth less. That's a mix problem, not a victory."],
+["'We're buying attention with weaker content — fix monetisable depth: saves, intent, sponsor-fit formats'",{cv:3,st:2},"Growth that dilutes value is a treadmill. Chase viewers who watch, save, click and buy — not just viewers."],
+["Celebrate louder. Morale matters more than math",{cr:1},"Morale built on misread numbers collapses at the first sponsor meeting. Honest reviews are morale insurance."],
+["Cut prices on sponsorships to chase volume",{cv:1},"Cheaper inventory for more sponsors devalues the channel and exhausts the creator. Fix depth, not discounts."]])]
+};
+const QBRAND={
+easy:[
+q("Lumen's new AI tool generates this feed caption: 'GLOW UP YOUR SKIN ERA BESTIE 💅✨'. The brand voice is calm, expert, ingredient-led.","Approve?",[
+["Post it — Gen-Z slang is engagement gold",{tn:2,br:1},"A caption nobody would believe Lumen wrote isn't edgy; it's anonymous. Off-voice posts train people that your brand is anyone."],
+["Reject it — it sounds like a different company wearing Lumen's logo",{br:3,tr:2},"Voice is identity. If a follower can't tell it's Lumen with the logo hidden, the post spent brand equity instead of building it."],
+["Post it but remove the emojis",{cr:1},"The problem isn't decoration; it's the voice underneath. Polished off-brand is still off-brand."],
+["Ask the AI to make it 'even more viral'",{tn:1},"Optimising for virality against brand voice just produces louder strangers."]]),
+q("Three teams post for Lumen. Same product, three different logo colours this week.","What's breaking?",[
+["Nothing. Colour freedom is creativity",{cr:1},"Small teams, long memories: inconsistent marks make brands look untrustworthy and unestablished — because they read as careless."],
+["No shared visual standard — one source of truth needed before more content ships",{br:3,st:2},"Identity drift is a systems problem, not an effort problem. Fix the standard once; stop fixing every post forever."],
+["The logo file is haunted",{cr:1},"Charming theory. The real ghost is three people inventing standards at 11 p.m."],
+["Customers who notice colours are overthinking it",{au:1},"Customers notice everything subconsciously. That noticing is exactly what 'brand feel' is made of."]]),
+q("An AI-generated post uses a medical-sounding claim: 'Clinically proven to reverse ageing in 7 days.' Legal hasn't seen it.","The post is live. Now?",[
+["Leave it — engagement is strong and legal is slow",{tr:1},"Unproven medical claims are a regulatory and trust landmine. Strong engagement just means more people saw the problem."],
+["Pull it, flag it, and add a claims-check step before anything publishes",{tr:3,st:2},"Speed is worthless if the output can injure the brand. Approve fast, but approve with a gate for claims."],
+["Edit 'clinically proven' to 'proven' and move on",{tr:1},"Softer wording, same unsupported claim. The issue is evidence, not adjectives."],
+["Blame the AI publicly",{br:1},"The tool didn't approve itself. Owning the process fix builds more trust than blaming the software."]]),
+q("A follower comments: 'Is this still the same brand? Every post looks different.'","Best response?",[
+["'We're just evolving!!' and post a meme",{cr:1},"Dismissing a perceptive customer as a joke confirms their suspicion. They noticed the drift before the team did."],
+["Thank them, admit the inconsistency, say you're tightening things up — then actually do it",{tr:3,br:2},"Honest acknowledgment + visible fix. Customers forgive messes; they don't forgive being gaslit about them."],
+["Delete the comment",{tr:1},"Deleting the truest feedback in the thread is how brands fly blind into a wall."],
+["Reply 'new team, new era' with no explanation",{br:1},"Mystery isn't strategy. People need to know what stayed the same — that's what a brand is."]]),
+q("The founder wants the AI to post 'at least 5 times a day' to 'stay visible'.","Your counter-proposal?",[
+["Agree. Visibility is the whole game",{tn:1},"Five off-brand posts a day is five daily chances to teach people the wrong brand."],
+["Fewer, on-voice posts with a review gate — visibility compounds when it's recognisable",{br:3,st:2},"Frequency multiplies whatever you ship — including confusion. Fix identity first, then scale volume."],
+["Post 5 times a day but only during sales",{cv:1},"Sales-only visibility trains people to appear only when you want money. Brands that show up between sales get bought during them."],
+["Rotate three random personas daily for 'variety'",{cr:1},"Variety of voice is just inconsistency with better marketing. Pick the voice; express it many ways."]])],
+medium:[
+q("The consistency audit: website says 'dermatologist-formulated', ads say 'natural botanical', influencers say both and neither.","Diagnosis?",[
+["Great — three messages, three times the audience",{br:1},"Three claims is not positioning; it's three different brands sharing one checkout page. Confusion converts worse than any competitor."],
+["One positioning statement, expressed differently per channel — same core claim everywhere",{br:3,st:2},"Consistency isn't repetition; it's recognition. Different executions, same idea, until the idea owns the category in people's minds."],
+["Let each channel keep its own, analytics will sort it out",{st:1},"Analytics can't sort a meaning problem. People can't buy a brand they can't summarise."],
+["Add a fourth message to cover everyone",{cr:1},"More messages, more fog. Focus is a feature, not a limitation."]]),
+q("AI content performs: posts are faster and cheaper. But brand recall in surveys is falling.","How do you explain — and fix — it?",[
+["Surveys are biased. Ignore them",{st:1},"Falling recall is the market voting. Dismissing measurement because it's inconvenient is how brands die politely."],
+["Volume optimised for engagement is erasing distinctiveness — add brand codes (voice, visuals, phrases) to every asset",{br:3,tr:2},"Engagement measures reactions; recall measures memory. Feed the AI brand codes as hard constraints, not vibes, and both can rise."],
+["Make the logo bigger on everything",{br:1},"Recognition isn't logo size; it's distinctive assets people link to you. A bigger logo on generic content is still generic."],
+["Stop using AI entirely",{cr:1},"The tool isn't the disease — unconstrained output is. Governed AI is an asset, not a scandal."]]),
+q("A creator partner posts Lumen content in her own voice — warm, funny, slightly off-brand. It outperforms brand posts 4×.","Tighten or loosen?",[
+["Ban her voice. Brand guidelines exist for a reason",{br:2,tr:1},"Rigid control would kill the exact human quality outperforming the brand feed. Guidelines need a personality-shaped hole."],
+["Keep her voice, add brand guardrails: claims, colours, one recognisable Lumen phrase — freedom inside the fence",{br:3,cr:2},"Guardrails, not scripts. Creators bring trust and texture; the brand brings the codes that make it unmistakably Lumen."],
+["Let her do whatever — numbers are numbers",{tn:1},"Unbounded freedom eventually ships an off-brand claim with Lumen's name attached. Fences protect everyone, including her."],
+["Replace her with the AI, which follows rules perfectly",{st:1},"Perfectly rule-abiding and perfectly forgettable. The market already has infinite polished emptiness."]]),
+q("Customer complaints: 'Your Instagram sounds like a skincare scientist, your ads sound like a meme page.'","Root cause and response?",[
+["Customers are confused by design — that's modern marketing",{tn:1},"Confusion isn't a channel strategy. It's usually one team, no shared source, and an AI filling the gaps with random confidence."],
+["Create one brand source — voice, claims, visuals — that ads, social, email and AI all pull from",{br:3,st:2},"One truth, many expressions. This is the fix the whole crisis has been pointing at: single source, everywhere."],
+["Hire a louder meme person for social",{cr:1},"Now social sounds like a third brand. Volume of voices isn't the problem — absence of a shared one is."],
+["Rename the ad account so people stop comparing",{br:1},"People compare brands, not account names. Rebranding the confusion hides it; it doesn't heal it."]]),
+q("Launch week: the AI generated 40 posts. Reviewing all 40 carefully will take two days. The founder wants them live today.","Process call?",[
+["Publish all 40. Review is perfectionism",{tn:1},"40 unreviewed posts is 40 chances to publish a claim, a tone failure or a legal problem. Speed without a gate is just risk with a calendar."],
+["Triage: claims + visuals checked fast against a one-page brand checklist; hold anything ambiguous",{st:3,br:2},"A one-page gate protects speed AND quality. Most posts pass in seconds; the risky few get caught before they cost anything."],
+["Review none, but post only at night",{st:1},"Night posting hides mistakes from the team, not from screenshots. Timing isn't governance."],
+["Delete the AI and write everything by hand by Friday",{cr:1},"Handmade-everything collapses at the first growth spurt. Build the gate; keep the speed the gate makes safe."]]),
+q("Sales page promises 'visible results in 14 days'. Support tickets say customers expected exactly that. The product needs 6 weeks.","Whose inconsistency is this?",[
+["Support's problem — manage expectations politely",{tr:1},"Expectations were set by marketing. Support is just where the bill arrives."],
+["Marketing overpromised against the product truth — align the claim to evidence, everywhere it appears",{tr:3,br:2},"One claim, one evidence standard, one source. Overpromises create returns, refunds and reviews that outlive the campaign."],
+["Blame the AI that wrote the page",{br:1},"The AI wrote inside a vacuum. Governance — who approves claims, against what proof — is the missing human step."],
+["Add 'results may vary' in tiny grey text",{tr:1},"Fine print doesn't repair a headline promise. It just proves the team knew."]]),
+q("Competitor's chaotic, inconsistent feed goes viral weekly. Your board asks: 'Why can't we just be like that?'","Honest answer + strategy?",[
+["'Great idea' — copy their chaos",{tn:1},"Their chaos works because they already have fame to spend. Renting someone else's playbook with your brand equity is a category error."],
+["Admire the reach, keep the identity: borrow their energy and format courage, inside Lumen's voice and codes",{br:3,cr:2},"Formats travel; identity shouldn't. Steal the bravery, keep the brand — that's how consistency compounds instead of boring."],
+["Mock their inconsistency publicly",{tr:1},"Punching at a viral rival makes you look threatened and small. Win by being unmistakably yourselves, loudly."],
+["Become inconsistent on purpose for a month",{cr:1},"Deliberate drift teaches the audience the wrong lesson and the team worse habits. Experiments need fences too."]])],
+hard:[
+q("Every channel now pulls from one brand source — voice, claims, visuals. Engagement dipped 12% for two weeks, then recovered above baseline.","Interpretation?",[
+["The dip proves consistency hurts. Revert to chaos",{tn:1},"Two-week dips are noise dressed as verdicts. Brand effects compound over quarters; judging them by Tuesday is how brands stay broken."],
+["Expected: recognition was rebuilding. Judge brand work on recall, repeat visits and branded search over a quarter",{br:3,st:3},"Short-term engagement favours novelty; long-term value favours recognition. Measure the thing you're actually building."],
+["Add chaos back on weekends only",{br:1},"A brand that shapeshifts on weekends is just inconsistent with a schedule."],
+["Fire whoever suggested consistency",{st:1},"Scapegoating the one person fixing the foundation guarantees the next person won't try."]]),
+q("The AI tool writes faster than any human editor can review. Queue: 300 drafts. Quality varies wildly.","System redesign?",[
+["Let it auto-publish the top-engagement predictions",{tn:1},"Predictions trained on engagement will happily auto-publish off-brand claims at scale. Automation without governance is a larger, faster leak."],
+["Tier the queue: low-risk formats auto-approved against the checklist; anything with claims, people or prices gets human eyes",{st:3,br:2,tr:2},"Risk-tiered review keeps speed where it's safe and attention where it matters. That's how governance scales."],
+["Hire 12 reviewers to read everything",{st:1},"Human-everything doesn't scale either, and it burns the budget the AI saved. Design the tiers, then staff the tiers."],
+["Stop generating until review catches up",{cr:1},"Pausing output starves the channels governance was built to protect. Fix flow, don't stop the river."]]),
+q("Expansion: Lumen enters a new country. Local team wants completely new voice, colours and claims — 'to fit the market'.","Guardrail design?",[
+["Full freedom. New market, new brand",{br:1},"A new market is exactly where consistency pays most — one recognisable brand, localised expression, not a new identity per border."],
+["Global core (positioning, claims evidence, distinctive assets) locked; local language, casting, humour and references free",{br:3,st:2},"Think spine and skin: same spine everywhere, skin that fits the culture. That's how global brands actually scale."],
+["Translate the home brand word-for-word",{au:1},"Word-for-word translation ships tone-deaf jokes and dead references. Localise meaning, not just words."],
+["Let the new market invent claims that resonate locally",{tr:1},"Local resonance without evidence is how regulatory problems get passports. Claims travel with proof standards attached."]]),
+q("A viral AI-generated post (not from Lumen) uses Lumen's logo and a fake offer. Customers are buying from a scam page.","Crisis playbook, first 4 hours?",[
+["Wait and see if it blows over",{tr:1},"Scams compound by the hour. Silence reads as endorsement to everyone getting scammed."],
+["Post a clear warning, report the page, pin the official links, brief support with one approved answer",{tr:3,st:2},"Speed + clarity + one canonical source. Protect customers first; brand recovery follows being seen protecting them."],
+["Joke about it to show you're unbothered",{cr:1},"Being unbothered while customers lose money is the fastest way to look untrustworthy."],
+["Blame customers for falling for it",{tr:1},"Victim-blaming converts a scam into a brand scandal. Empathy and facts, in that order."]]),
+q("Agency and in-house team now write in two different voices. Each blames the other's briefs.","Structural fix?",[
+["More meetings",{st:1},"Meetings without a shared source just synchronise the confusion."],
+["One brand source both teams pull from — voice, claims, assets — with a named owner for truth",{br:3,st:2},"Two writers can't sound like one brand from two briefs. One source, one owner, many executors."],
+["Ban the agency from writing copy",{br:1},"In-house-only doesn't scale, and the voice problem is structural, not personal."],
+["Let the louder team win",{cr:1},"Volume wins arguments; it doesn't build brands. The source of truth outranks both teams."]]),
+q("Budget choice: (A) more AI volume — 5× posts, cheaper; (B) a brand film + tightened guidelines, fewer posts.","The quarter's bet?",[
+["A. More posts always wins",{tn:2,cv:1},"Volume multiplies whatever exists. Multiplied confusion is still confusion — just louder and more expensive to fix later."],
+["B-first: identity and assets compound; then scale volume inside the system they create",{br:3,st:3},"Foundations before frequency. Once the voice and codes exist, AI volume becomes an advantage instead of a liability."],
+["A, but with the current inconsistent guidelines",{tn:1},"Automating inconsistency just produces it faster. The order of operations is the whole decision."],
+["Neither — post nothing this quarter",{st:1},"Silence cedes the feed to competitors and the algorithm. Fix fast, ship inside fences."]]),
+q("Creators you sponsor keep improvising claims ('cures acne!!') that legal can't approve. Reach is great; risk is rising.","Contract + system fix?",[
+["Ban all improvised creator content",{br:2},"Banning improvisation kills the authenticity sponsors are paying for. You don't need scripts; you need fences and a whitelist."],
+["Guardrails in contract: approved-claims list, banned claims, disclosure rules, review window for claim-bearing posts only",{tr:3,st:2},"Freedom inside a fence. Creators keep their voice; the brand keeps its legal neck. Review the risky 10%, trust the rest."],
+["Ignore claims — creators are independent",{tr:1},"Independence doesn't transfer liability to the audience. Regulators and screenshots both know whose logo is on screen."],
+["Make creators sign 'views guaranteed or else' clauses",{cv:1},"Punishing creators for the algorithm just selects for desperate creators and bot traffic."]]),
+q("Internal test: posts with zero brand cues but great hooks earn 30% more likes. Posts with strong brand cues earn more repeat buyers.","What does the business optimise?",[
+["Likes. Bigger number, bigger brand",{tn:1},"Likes measure a moment; repeat buyers measure a business. Optimising the moment starves the business quietly."],
+["Both, in roles: hooks for discovery, brand cues for memory — judge each post by the job it was assigned",{br:3,st:2},"Not every post must do both jobs. But a feed with zero memory-building is a treadmill: forever renting attention, never owning it."],
+["Brand cues on everything, hooks on nothing",{br:1},"Recognisable and invisible is still invisible. The roles need both, assigned deliberately."],
+["Stop testing — numbers make people anxious",{st:1},"Unmeasured brands drift. The test worked; it's the interpretation that needs adult supervision."]]),
+q("A franchise partner launches a 'Lumen-style' store with invented packaging and a medical claim on the signboard.","HQ response?",[
+["Congratulate them on initiative",{br:1},"Initiative that spends the brand's trust and legal standing isn't initiative; it's franchised risk."],
+["Same-day correction: brand standards packet (spine locked, local skin free), claim removed, partner re-briefed",{br:3,tr:2},"Spine travels, skin adapts. Standards + support, not just scolding — partners follow packets better than lectures."],
+["Ignore it — franchisees are independent businesses",{tr:1},"Customers don't distinguish franchisee from flagship. Neither will regulators when the claim goes wrong."],
+["Rebrand the partner entirely",{st:1},"Nuclear options end relationships the system could have saved. Packet first, consequences graduated."]]),
+q("Year-end: Lumen could chase one more viral spike with a chaotic AI stunt — or bank the consistency gains and compound recognition.","The board asks for your recommendation.",[
+["Chaos stunt. Virality is the only growth that matters",{tn:2,cr:1},"One spike spends the recognition the year built. Virality without memory is weather; brands need climate."],
+["Bank consistency: recognition compounds into branded search, repeat buyers and cheaper acquisition all next year",{br:3,st:3,tr:2},"The year's quiet win is the asset: people now know Lumen when they see it. Compound the climate; rent less weather."],
+["Do the stunt but call it 'brand entertainment'",{br:1},"Relabelling a risk doesn't reduce it. The audience experiences the stunt, not the deck's vocabulary."],
+["Ask the AI what it thinks",{cr:1},"The AI optimises for output, not equity. Strategy is a human job — which is rather the point of the year you just survived."]])]
+};
+const ALL_Q={dropshipping:QDROP,creator:QCRE,brand:QBRAND};
+
+/* ============================================================
+   STATE + PERSISTENCE
+   ============================================================ */
+const SAVE_KEY="marketingMayhemSaveV2";
+const $=id=>document.getElementById(id);
+const app=$("app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function blankSkills(){const o={};SKILL_KEYS.forEach(k=>o[k]=0);return o;}
+function defaultState(){return{v:2,progress:{},lastStageScore:{},bestTotal:{},totals:{mode:null,archetype:null,score:null},view:"home",mode:null,stage:null,qIndex:0,stageSkills:null,stageMax:null,stageCorrect:0,challenge:null,playedMode:null};}
+let S=defaultState();
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(S));}catch(e){}}
+function load(){try{const r=localStorage.getItem(SAVE_KEY);if(!r)return;const d=JSON.parse(r);if(d&&d.v===2)S=Object.assign(defaultState(),d);}catch(e){}}
+function stageDone(mode,stage){const p=S.progress[mode]||{};return p[stage]===true;}
+function stageUnlocked(mode,stage){const i=STAGE_KEYS.indexOf(stage);if(i<=0)return true;return stageDone(mode,STAGE_KEYS[i-1]);}
+function validStage(mode,stage){return MODE_KEYS.includes(mode)&&STAGE_KEYS.includes(stage)&&Object.prototype.hasOwnProperty.call(ALL_Q,mode)&&Array.isArray(ALL_Q[mode][stage]);}
+function validMode(m){return MODE_KEYS.includes(m)&&Object.prototype.hasOwnProperty.call(ALL_Q,m);}
+function canPlayMode(m){return STAGE_KEYS.some(s=>!stageDone(m,s));}
+
+/* analytics stub: swap track() body for GA/Plausible/etc. later; stores locally, sends nothing */
+function track(event,data){try{const log=JSON.parse(localStorage.getItem("mmAnalyticsV2")||"[]");log.push({event,at:new Date().toISOString(),data:data||{}});localStorage.setItem("mmAnalyticsV2",JSON.stringify(log.slice(-400)));}catch(e){} if(window.console)console.info("[MM]",event,data||{});}
+let toastTimer=null;
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),3200);}
+
+/* scoring helpers */
+function shuffle(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function qMax(q){let m=0;q.o.forEach(o=>{const s=Object.values(o.w).reduce((a,b)=>a+b,0);if(s>m)m=s;});return m||1;}
+function stageMaxFor(mode,stage){return ALL_Q[mode][stage].reduce((a,qq)=>a+qMax(qq),0);}
+function maxForMode(mode){return STAGE_KEYS.reduce((a,s)=>a+stageMaxFor(mode,s),0);}
+function skillMaxFor(mode,k){let m=0;STAGE_KEYS.forEach(s=>{ALL_Q[mode][s].forEach(q=>{let b=0;q.o.forEach(o=>{b=Math.max(b,o.w[k]||0);});m+=b;});});return m;}
+function pctFor(scores,mode){const out={};SKILL_KEYS.forEach(k=>{const mx=skillMaxFor(mode,k);out[k]=mx?Math.round(100*(scores[k]||0)/mx):0;});return out;}
+function totalScorePercent(scores,mode){const mx=maxForMode(mode);const got=SKILL_KEYS.reduce((a,k)=>a+(scores[k]||0),0);return mx?Math.round(100*got/mx):0;}
+function pickArchetype(pcts,modeScores){
+  let best=null,bestScore=-1e9;
+  ARCHETYPES.forEach(a=>{
+    let sc=0;Object.keys(a.w).forEach(k=>{sc+=a.w[k]*(pcts[k]||0);});
+    const tot=Object.values(a.w).reduce((x,y)=>x+y,0);
+    sc=sc/tot;
+    if(modeScores){const ms=modeScores[a.id]||0;sc+=ms*0.35;}
+    if(sc>bestScore){bestScore=sc;best=a;}
+  });
+  return best||ARCHETYPES[0];
+}
+function topSkills(pcts,n){return SKILL_KEYS.slice().sort((a,b)=>pcts[b]-pcts[a]).slice(0,n);}
+function outcomeFor(arch,mode){return arch.outcomes[mode]||arch.outcomes.dropshipping;}
+
+/* challenge params */
+function readChallenge(){
+  try{
+    const p=new URLSearchParams(location.search);
+    const mode=p.get("mode"),arch=p.get("archetype"),from=p.get("from")||"a friend";
+    let decodedArch="";
+    if(arch){try{decodedArch=decodeURIComponent(arch);}catch(e){decodedArch=arch;}}
+    if(validMode(mode)){S.challenge={mode,archetype:decodedArch,from};S.mode=mode;S.view="home";
+      try{history.replaceState(null,"",location.pathname);}catch(e){}
+      track("challenge_link_opened",{mode,archetype:decodedArch});}
+  }catch(e){}
+}
+
+/* ============================================================
+   RENDERING
+   ============================================================ */
+function scrollTop(){window.scrollTo({top:0,behavior:"smooth"});}
+function setView(v,mode,stage){S.view=v;if(mode)S.mode=mode;if(stage)S.stage=stage;save();render();scrollTop();}
+
+function modePills(mode){
+  return STAGE_KEYS.map(s=>{
+    const done=stageDone(mode,s),unlocked=stageUnlocked(mode,s);
+    const cls=done?"pill done":(unlocked?"pill unlocked":"pill");
+    const lbl=done?"✓ "+STAGES[s].name:(unlocked?STAGES[s].name+" · "+ALL_Q[mode][s].length+"Q":"🔒 "+STAGES[s].name);
+    return `<span class="${cls}">${lbl}</span>`;
+  }).join("");
+}
+function homeHTML(){
+  const ch=S.challenge;
+  const chal=ch?`<div class="challenge" role="region" aria-label="Friend challenge"><p>👋 <b>${esc(ch.from)}</b> just played <b>${esc(MODES[ch.mode].title)}</b>${ch.archetype?` and became <b>${esc(ch.archetype)}</b>`:""}. Think you can beat that strategy?</p><button class="btn btn-primary" data-act="play-challenge" type="button">Take the challenge →</button></div>`:"";
+  const cards=MODE_KEYS.map(m=>{
+    const M=MODES[m];const doneAll=STAGE_KEYS.every(s=>stageDone(m,s));
+    const next=STAGE_KEYS.find(s=>!stageDone(m,s));
+    const btnLabel=doneAll?"Play again ↺":(next==="easy"?"Start Stage 1 →":("Continue · "+STAGES[next].label+" →"));
+    return `<article class="mode-card">
+      <div class="mode-art ${M.art}"><span class="num">MODE ${M.num}</span>${M.icon}</div>
+      <h3>${M.title}</h3><p class="desc">${M.desc}</p>
+      <div class="stage-pills" aria-label="Stages">${modePills(m)}</div>
+      <button class="btn btn-primary" data-act="open-mode" data-mode="${m}" type="button">${btnLabel}</button>
+    </article>`;
+  }).join("");
+  const skillChips=SKILL_KEYS.map(k=>`<div class="skillchip"><span style="background:${SKILLS[k].color}"></span>${SKILLS[k].label}</div>`).join("");
+  return `<section class="hero">
+    <div>
+      <span class="eyebrow">⚡ The marketing strategy game</span>
+      <h1>You think you understand marketing?<span class="prove">Prove it.</span></h1>
+      <p class="lede">Save failing campaigns, outsmart competitors, and discover your marketing instincts in this fast-paced strategy game.</p>
+      <button class="btn btn-primary" data-act="enter" type="button">ENTER THE MAYHEM →</button>
+      <p class="hero-meta">3 Game Modes • 3 Difficulty Stages • Your Marketing Identity</p>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="float-card fc1"><h4>Click-through rate</h4><div class="big">8.4%</div><div class="mini-bars"><i style="height:30%"></i><i style="height:48%"></i><i style="height:40%"></i><i style="height:72%"></i><i style="height:100%"></i></div></div>
+      <div class="float-card fc2"><h4>Next move</h4><div class="thumb-mock">SAVE THE CAMPAIGN</div><div class="pal"><i style="background:#8B5CF6"></i><i style="background:#FB923C"></i><i style="background:#34D399"></i><i style="background:#38BDF8"></i></div></div>
+      <div class="float-card fc3"><h4>Your score</h4><div class="big">92<span style="font-size:17px;color:var(--muted)"> /100</span></div><div style="color:var(--good);font-weight:800;font-size:13px;margin-top:4px">▲ Top 8% of players</div></div>
+    </div>
+  </section>
+  ${chal}
+  <p class="section-label">Choose your battlefield</p>
+  <h2>Three modes. One reputation on the line.</h2>
+  <p class="sub">Each mode runs Easy → Medium → Hard. Clearing a stage unlocks the next. No account, no email — just your decisions.</p>
+  <div class="modes">${cards}</div>
+  <p class="section-label">How it plays</p>
+  <h2>Fast decisions. Real consequences.</h2>
+  <p class="sub" style="margin-bottom:18px">Every scenario is a real marketing fork in the road. Pick fast, learn why it mattered, move on.</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>Read the scenario</h3><p>A failing campaign, a scrolling audience, a brand falling apart. The stakes are always specific — and always your call.</p></div>
+    <div class="step"><div class="n">2</div><h3>Make the call</h3><p>Four plausible moves every time. Only one is the marketer's move. Your choices quietly build your seven-skill profile as you play.</p></div>
+    <div class="step"><div class="n">3</div><h3>Discover who you are</h3><p>Finish all three difficulties and get your Campaign Report: your archetype, strongest skill, biggest blind spot — ready to share.</p></div>
+  </div>
+  <p class="section-label">Seven skills under the hood</p>
+  <h2>Every answer moves something.</h2>
+  <p class="sub">Different patterns produce genuinely different identities — a Trust Builder's report looks nothing like a Chaos Creator's.</p>
+  <div class="skillgrid">${skillChips}</div>`;
+}
+
+function stageIntroHTML(mode,stage){
+  const M=MODES[mode],st=STAGES[stage],qs=ALL_Q[mode][stage];
+  const resumed=S.qIndex>0&&S.stageSkills;
+  return `<div class="screen stage-intro">
+    <p class="crumb">${M.title}</p>
+    <div class="stage-badge" aria-hidden="true">${stage==="easy"?"1":stage==="medium"?"2":"3"}</div>
+    <h2>${st.label.replace(" · "," · ")}</h2>
+    <p style="font-size:18px;color:var(--ink);font-weight:800">${st.name} — ${qs.length} decisions</p>
+    <p>${st.blurb}</p>
+    <p style="margin-top:10px">${M.intro}</p>
+    <div class="stage-facts">
+      <span class="pill unlocked">${qs.length} questions</span>
+      <span class="pill unlocked">~${Math.max(1,Math.round(qs.length*0.45))} min</span>
+      <span class="pill unlocked">Unlocks ${stage==="hard"?"your Campaign Report":STAGES[STAGE_KEYS[STAGE_KEYS.indexOf(stage)+1]].name}</span>
+    </div>
+    <button class="btn btn-primary" data-act="start-stage" type="button">${resumed?"Resume stage →":"Start "+st.name+" stage →"}</button>
+    <div style="margin-top:14px"><button class="chipbtn" data-act="home" type="button">← Back to modes</button></div>
+  </div>`;
+}
+
+function questionHTML(){
+  const mode=S.mode,stage=S.stage,qs=ALL_Q[mode][stage],i=S.qIndex,q=qs[i];
+  const pct=Math.round(100*i/qs.length);
+  const letters=["A","B","C","D"];
+  const opts=q._opts||q.o.map((o,idx)=>({o,idx}));
+  const optsHTML=opts.map((entry,pos)=>{
+    const o=entry.o;const picked=S._picked===entry.idx;
+    const isBest=S._picked!=null&&entry.idx===q._best;
+    const cls=["opt",picked?"picked":"",isBest?"best":""].join(" ").trim();
+    return `<button type="button" class="${cls}" data-act="answer" data-pos="${pos}" ${S._picked!=null?"disabled":""} aria-label="Option ${letters[pos]}: ${esc(o.x)}"><span class="key">${letters[pos]}</span><span>${esc(o.x)}</span></button>`;
+  }).join("");
+  let fb="";
+  if(S._picked!=null){
+    const chosen=q.o.find((oo,idx)=>idx===S._picked)||q.o[0];
+    const good=S._picked===q._best;
+    const last=i===qs.length-1;
+    fb=`<div class="feedback ${good?"good":""}" role="status">
+      <h3>${good?"✓ Sharp call.":"△ Not quite — here's the thinking."}</h3>
+      <p>${esc(chosen.f)}</p>
+      <button class="btn btn-primary" data-act="next" type="button">${last?"See stage results →":"Next decision →"}</button>
+    </div>`;
+  }
+  return `<div class="screen">
+    <p class="crumb">${MODES[mode].title} · ${STAGES[stage].label} · Decision ${i+1} of ${qs.length}</p>
+    <div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
+    <div class="progress-label"><span>${pct}% through ${STAGES[stage].name}</span><span>Score so far: ${S.stageCorrect||0}/${i} sharp calls</span></div>
+    <div class="scenario"><span class="tag">The scenario</span>${esc(q.s)}</div>
+    <p class="question">${esc(q.t)}</p>
+    <div class="opts">${optsHTML}</div>
+    ${fb}
+  </div>`;
+}
+
+function stageCompleteHTML(){
+  const mode=S.mode,stage=S.stage;
+  const qs=ALL_Q[mode][stage];
+  const skills=S.stageSkills||blankSkills();
+  const max=S.stageMax||stageMaxFor(mode,stage);
+  const got=SKILL_KEYS.reduce((a,k)=>a+(skills[k]||0),0);
+  const pct=max?Math.round(100*got/max):0;
+  const top=topSkills(pctFor(skills,mode),1)[0];
+  const isHard=stage==="hard";
+  const nextStage=STAGE_KEYS[STAGE_KEYS.indexOf(stage)+1];
+  return `<div class="screen stage-intro">
+    <p class="crumb">${MODES[mode].title} · Stage complete</p>
+    <div class="stage-badge" aria-hidden="true">✓</div>
+    <h2>${STAGES[stage].name} cleared.</h2>
+    <p>${isHard?"That's the full mode — Easy, Medium and Hard. Your Campaign Report is ready.":STAGES[nextStage].name+" is now unlocked. Same brand, bigger stakes."}</p>
+    <div class="comp-stat">
+      <div class="box"><div class="v">${pct}%</div><div class="l">Stage score</div></div>
+      <div class="box"><div class="v">${S.stageCorrect||0}/${qs.length}</div><div class="l">Sharp calls</div></div>
+      <div class="box"><div class="v" style="font-size:19px;padding-top:8px">${esc(SKILLS[top].label.split(" ")[0])}<div style="font-size:12px;color:var(--muted);margin-top:2px">${esc(SKILLS[top].label)}</div></div><div class="l">Top skill this stage</div></div>
+    </div>
+    <div class="unlock-note"><span style="font-size:22px">🔓</span><span><b>${isHard?"Campaign Report unlocked.":STAGES[nextStage].name+" unlocked."}</b> ${isHard?"Your full seven-skill profile across all three difficulties is calculated from every decision you made.":"Harder trade-offs ahead — budgets, segmentation and long-term consistency."}</span></div>
+    <button class="btn btn-primary" data-act="stage-continue" type="button">${isHard?"See my Campaign Report →":"Continue to "+STAGES[nextStage].name+" →"}</button>
+    <div style="margin-top:12px"><button class="chipbtn" data-act="home" type="button">Back to modes</button></div>
+  </div>`;
+}
+function resultHTML(){
+  const mode=S.totals.mode||S.playedMode||"dropshipping";
+  const scores=S.totals.scores||blankSkills();
+  const pcts=pctFor(scores,mode);
+  const archId=S.totals.archetype||pickArchetype(pcts,{}).id;
+  const arch=ARCHETYPES.find(a=>a.id===archId)||ARCHETYPES[0];
+  const total=S.totals.score!=null?S.totals.score:totalScorePercent(scores,mode);
+  const ranked=topSkills(pcts,7);
+  const strong=ranked[0],blind=ranked[ranked.length-1];
+  const bars=SKILL_KEYS.map(k=>`<div class="skillbar"><span>${SKILLS[k].label}</span><span class="track"><span class="fill" style="width:${pcts[k]}%;background:${SKILLS[k].color}"></span></span><span class="pct">${pcts[k]}%</span></div>`).join("");
+  return `<div class="screen">
+    <div class="result-head">
+      <p class="crumb">Campaign Report · ${MODES[mode].title} complete</p>
+      <div class="arch-badge"><svg width="52" height="52" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 6 56 20v24L32 58 8 44V20L32 6Z" stroke="#fff" stroke-width="3.5"/><path d="M8 20l24 14 24-14M32 34v24" stroke="#fff" stroke-width="3.5"/></svg></div>
+      <div class="arch-name">${esc(arch.name)}</div>
+      <div class="arch-tag">${esc(arch.tagline)}</div>
+      <p class="arch-desc">${esc(arch.desc)}</p>
+    </div>
+    <div class="comp-stat">
+      <div class="box"><div class="v">${total}<span style="font-size:16px;color:var(--muted)"> /100</span></div><div class="l">Strategy score</div></div>
+      <div class="box"><div class="v" style="font-size:20px;padding-top:6px">${esc(SKILLS[strong].label)}</div><div class="l">Strongest skill</div></div>
+      <div class="box"><div class="v" style="font-size:20px;padding-top:6px">${esc(SKILLS[blind].label)}</div><div class="l">Biggest blind spot</div></div>
+    </div>
+    <div class="skillbars" aria-label="Skill breakdown">${bars}</div>
+    <div class="two-col">
+      <div class="mini-card"><h3>⚡ Your instincts</h3><p>${esc(arch.instincts)}</p><p style="margin-top:10px;color:var(--muted)"><b style="color:var(--ink)">Campaign style:</b> ${esc(arch.style)}</p></div>
+      <div class="mini-card"><h3>🎯 Level up</h3><p>${esc(arch.improve)}</p></div>
+      <div class="mini-card"><h3>✓ Strengths</h3><ul>${arch.strengths.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>
+      <div class="mini-card"><h3>△ Watch-outs</h3><ul>${arch.weaknesses.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>
+    </div>
+    <div class="outcome"><h3>How the campaign ended (fictional)</h3><p>${esc(outcomeFor(arch,mode))}</p></div>
+    <p class="section-label" style="margin-top:10px;text-align:center">Your share card</p>
+    <div class="sharecard-box"><canvas id="shareCanvas" width="1080" height="1350" aria-label="Your Marketing Mayhem result card"></canvas></div>
+    <div class="result-actions">
+      <button class="btn btn-primary wide" data-act="share-result" type="button">Share my result ↗</button>
+      <button class="btn btn-ghost" data-act="download-card" type="button">Download card ⤓</button>
+      <button class="btn btn-ghost" data-act="challenge-friend" type="button">Challenge a friend ⚔</button>
+      <button class="btn btn-ghost" data-act="replay-mode" type="button">Replay this mode ↺</button>
+      <button class="btn btn-ghost" data-act="other-modes" type="button">Play another mode →</button>
+    </div>
+    <section class="jammie" aria-label="About Jammie">
+      <h3>You just managed a brand's marketing.<br><span style="color:var(--orange)">Now imagine your AI actually understood the brand.</span></h3>
+      <p>Every post in this game failed for the same reason: the creator didn't share one understanding of the brand — its voice, audience and positioning. <b style="color:var(--ink)">Jammie</b> is building a shared source of brand knowledge so brands, creators, agencies and AI tools work from the same understanding — instead of inventing a new brand every post.</p>
+      <div class="row">
+        <button class="btn btn-primary" data-act="waitlist" type="button">JOIN THE JAMMIE WAITLIST →</button>
+        <button class="btn btn-ghost" data-act="share-result" type="button">SHARE MY RESULT</button>
+      </div>
+      <p style="font-size:12.5px;color:var(--faint);margin:14px auto 0">Button clicks are counted locally as clicks — a completed signup happens on Jammie's own page, and only Jammie can confirm it.</p>
+    </section>
+    <p style="text-align:center;color:var(--faint);font-size:13px;margin-top:18px;line-height:1.6">This is a game. Scores reflect your decisions in fictional scenarios — they don't predict real-world marketing performance, sales, or virality.</p>
+  </div>`;
+}
+
+function currentResultData(){
+  const mode=S.totals.mode||S.playedMode||"dropshipping";
+  const scores=S.totals.scores||blankSkills();
+  const pcts=pctFor(scores,mode);
+  const arch=ARCHETYPES.find(a=>a.id===S.totals.archetype)||pickArchetype(pcts,{});
+  const ranked=topSkills(pcts,7);
+  return {mode,arch,total:S.totals.score!=null?S.totals.score:totalScorePercent(scores,mode),strong:SKILLS[ranked[0]].label,blind:SKILLS[ranked[ranked.length-1]].label};
+}
+function challengeURL(){
+  const r=currentResultData();
+  const base=location.origin!=="null"&&location.protocol.startsWith("http")?location.href.split("?")[0]:location.href.split("?")[0];
+  return base+"?mode="+encodeURIComponent(r.mode)+"&archetype="+encodeURIComponent(r.arch.name)+"&from="+encodeURIComponent("A friend");
+}
+function shareText(){
+  const r=currentResultData();
+  return "I just became "+r.arch.name+" in Marketing Mayhem ("+r.total+"/100). Strongest skill: "+r.strong+". Biggest blind spot: "+r.blind+". Think you can beat my marketing strategy? Play: "+challengeURL();
+}
+async function copyText(t){
+  try{await navigator.clipboard.writeText(t);return true;}catch(e){
+    try{const ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();return true;}catch(e2){return false;}
+  }
+}
+function wrapText(ctx,text,x,y,maxW,lh,maxLines){
+  const words=String(text).split(/\s+/);let line="",lines=[];
+  words.forEach(w=>{const test=line?line+" "+w:w;if(ctx.measureText(test).width>maxW&&line){lines.push(line);line=w;}else line=test;});
+  if(line)lines.push(line);
+  lines.slice(0,maxLines||99).forEach((l,i)=>ctx.fillText(l,x,y+i*lh));
+  return lines.length;
+}
+function drawShareCard(){
+  const c=$("shareCanvas");if(!c)return;
+  const ctx=c.getContext("2d");const W=1080,H=1350;
+  const r=currentResultData();
+  const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,"#17102B");g.addColorStop(.55,"#0B0714");g.addColorStop(1,"#2A1408");
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="rgba(139,92,246,.22)";ctx.beginPath();ctx.arc(980,120,380,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="rgba(249,115,22,.16)";ctx.beginPath();ctx.arc(60,1240,360,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle="rgba(255,255,255,.14)";ctx.lineWidth=3;ctx.strokeRect(36,36,W-72,H-72);
+  ctx.textAlign="center";ctx.fillStyle="#A78BFA";ctx.font="800 34px system-ui, sans-serif";
+  ctx.fillText("M A R K E T I N G   M A Y H E M",W/2,130);
+  ctx.fillStyle="#F5F1FF";ctx.font="900 42px system-ui, sans-serif";
+  ctx.fillText(MODES[r.mode].title,W/2,192);
+  const bg=ctx.createLinearGradient(0,240,W,420);bg.addColorStop(0,"#8B5CF6");bg.addColorStop(1,"#F97316");
+  ctx.fillStyle=bg;roundRect(ctx,W/2-95,248,190,190,44);ctx.fill();
+  ctx.fillStyle="#fff";ctx.font="900 96px system-ui, sans-serif";ctx.fillText("M",W/2,382);
+  ctx.fillStyle="#FB923C";ctx.font="italic 800 40px Georgia, serif";
+  wrapText(ctx,r.arch.tagline,W/2,516,W-220,50,2);
+  ctx.fillStyle="#F5F1FF";ctx.font="950 74px system-ui, sans-serif";
+  wrapText(ctx,r.arch.name,W/2,640,W-180,84,2);
+  ctx.fillStyle="#FBBF24";ctx.font="950 92px system-ui, sans-serif";
+  ctx.fillText(r.total+" / 100",W/2,800);
+  ctx.fillStyle="#F5F1FF";ctx.font="800 38px system-ui, sans-serif";
+  ctx.fillText("Strongest skill:  "+r.strong,W/2,884);
+  ctx.fillStyle="#B9AECD";ctx.font="700 38px system-ui, sans-serif";
+  ctx.fillText("Biggest blind spot:  "+r.blind,W/2,938);
+  ctx.fillStyle="#F5F1FF";ctx.font="800 42px system-ui, sans-serif";
+  wrapText(ctx,"Think you can beat my marketing strategy?",W/2,1046,W-240,54,2);
+  ctx.fillStyle="#FB923C";ctx.font="950 46px system-ui, sans-serif";
+  ctx.fillText("PLAY MARKETING MAYHEM",W/2,1168);
+  ctx.fillStyle="#8B7FA8";ctx.font="700 32px system-ui, sans-serif";
+  ctx.fillText(CONFIG.madeWith+"  ·  "+CONFIG.gameName,W/2,1262);
+}
+function roundRect(ctx,x,y,w,h,r){r=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+
+/* ============================================================
+   GAME FLOW
+   ============================================================ */
+function computeBase(q){let bi=0,bs=-1;q.o.forEach((o,i)=>{const s=Object.values(o.w).reduce((a,b)=>a+b,0);if(s>bs){bs=s;bi=i;}});q._base=bi;return bi;}
+function prepareQuestion(){
+  const q=ALL_Q[S.mode][S.stage][S.qIndex];if(!q)return;
+  if(q._base==null)computeBase(q);
+  if(!q._opts){const entries=q.o.map((o,idx)=>({o,idx}));const sh=shuffle(entries);q._opts=sh;q._best=q._base; }
+}
+function startStage(mode,stage){
+  const qs=ALL_Q[mode][stage];
+  qs.forEach(q=>{if(!q._base){let bi=0,bs=-1;q.o.forEach((o,i)=>{const s=Object.values(o.w).reduce((a,b)=>a+b,0);if(s>bs){bs=s;bi=i;}});q._base=bi;}delete q._opts;delete q._best;});
+  S.mode=mode;S.stage=stage;
+  if(!(S.qIndex>0&&S.stageSkills)){S.qIndex=0;S.stageSkills=blankSkills();S.stageMax=stageMaxFor(mode,stage);S.stageCorrect=0;}
+  S._picked=null;S.playedMode=mode;S.view="question";prepareQuestion();save();render();scrollTop();
+  track("stage_started",{mode,stage,qIndex:S.qIndex});
+}
+function answerCurrent(pos){
+  if(S._picked!=null)return;
+  const q=ALL_Q[S.mode][S.stage][S.qIndex];
+  const entry=(q._opts||[])[pos];if(!entry)return;
+  S._picked=entry.idx;
+  Object.keys(entry.o.w).forEach(k=>{S.stageSkills[k]=(S.stageSkills[k]||0)+entry.o.w[k];});
+  if(entry.idx===q._best)S.stageCorrect=(S.stageCorrect||0)+1;
+  save();render();
+}
+function nextQuestion(){
+  const qs=ALL_Q[S.mode][S.stage];
+  if(S.qIndex>=qs.length-1){completeStage();return;}
+  S.qIndex++;S._picked=null;prepareQuestion();save();render();scrollTop();
+}
+function completeStage(){
+  const mode=S.mode,stage=S.stage;
+  if(!S.progress[mode])S.progress[mode]={};
+  S.progress[mode][stage]=true;
+  const skills=S.stageSkills||blankSkills();
+  const max=S.stageMax||stageMaxFor(mode,stage);
+  const got=SKILL_KEYS.reduce((a,k)=>a+(skills[k]||0),0);
+  const pct=max?Math.round(100*got/max):0;
+  S.lastStageScore[mode+":"+stage]=pct;
+  storeStageSkills(mode,stage,skills);
+  track("stage_completed",{mode,stage,score:pct,correct:S.stageCorrect});
+  if(stage==="hard"){finalizeMode(mode);}
+  S.view="complete";S._picked=null;save();render();scrollTop();
+}
+function finalizeMode(mode){
+  const scores=blankSkills();
+  STAGE_KEYS.forEach(st=>{
+    const qs=ALL_Q[mode][st];
+    qs.forEach(q=>{if(q._base==null){let bi=0,bs=-1;q.o.forEach((o,i)=>{const s=Object.values(o.w).reduce((a,b)=>a+b,0);if(s>bs){bs=s;bi=i;}});q._base=bi;}});
+  });
+  /* recompute from stored per-stage totals if present */
+  ["easy","medium","hard"].forEach(st=>{
+    const saved=mode+":"+st;
+    const ss=S["stageSkills_"+mode+"_"+st];
+    if(ss){SKILL_KEYS.forEach(k=>{scores[k]+=ss[k]||0;});}
+  });
+  const pcts=pctFor(scores,mode);
+  const arch=pickArchetype(pcts,{});
+  const total=totalScorePercent(scores,mode);
+  S.totals={mode,archetype:arch.id,score:total,scores};
+  S.bestTotal[mode]=Math.max(S.bestTotal[mode]||0,total);
+  S.playedMode=mode;
+  track("final_report_generated",{mode,archetype:arch.id,score:total});
+}
+function storeStageSkills(mode,stage,skills){S["stageSkills_"+mode+"_"+stage]=Object.assign({},skills);}
+
+/* ============================================================
+   RENDER SHELL
+   ============================================================ */
+function render(){
+  let html="";
+  if(S.view==="home")html=homeHTML();
+  else if(S.view==="stageIntro")html=stageIntroHTML(S.mode,S.stage);
+  else if(S.view==="question")html=questionHTML();
+  else if(S.view==="complete")html=stageCompleteHTML();
+  else if(S.view==="result")html=resultHTML();
+  else html=homeHTML();
+  app.innerHTML=html;
+  if(S.view==="result"){drawShareCard();}
+}
+
+/* ============================================================
+   ACTIONS
+   ============================================================ */
+async function doShare(){
+  const text=shareText();const url=challengeURL();
+  track("result_share_attempted",{mode:currentResultData().mode});
+  if(navigator.share){
+    try{await navigator.share({title:"Marketing Mayhem",text,url});track("result_shared",{via:"web-share"});toast("Shared! 🎉");return;}catch(e){if(e&&e.name==="AbortError")return;}
+  }
+  const ok=await copyText(text+"\n"+url);
+  track("result_shared",{via:"clipboard-fallback",ok});
+  toast(ok?"Share text + link copied — paste it anywhere 📋":"Copy the link from your address bar to share");
+}
+function downloadCard(){
+  const c=$("shareCanvas");if(!c){drawShareCard();}
+  const cc=$("shareCanvas");if(!cc)return;
+  track("result_card_downloaded",{mode:currentResultData().mode});
+  try{
+    const a=document.createElement("a");
+    a.download="marketing-mayhem-result.png";
+    a.href=cc.toDataURL("image/png");
+    document.body.appendChild(a);a.click();a.remove();
+    toast("Result card downloaded ⤓");
+  }catch(e){toast("Download blocked here — screenshot the card instead 📸");}
+}
+async function challengeFriend(){
+  const url=challengeURL();const r=currentResultData();
+  track("challenge_created",{mode:r.mode,archetype:r.arch.id});
+  if(navigator.share){try{await navigator.share({title:"Marketing Mayhem challenge",text:"I just became "+r.arch.name+" in Marketing Mayhem. Think you can beat my marketing strategy?",url});return;}catch(e){if(e&&e.name==="AbortError")return;}}
+  const ok=await copyText(url);
+  toast(ok?"Challenge link copied — send it to a friend ⚔":"Copy the challenge link from your address bar");
+}
+function waitlist(){
+  track("waitlist_cta_clicked",{url:CONFIG.jammieWaitlistUrl,tag:CONFIG.jammieTag});
+  const u=CONFIG.jammieWaitlistUrl+(CONFIG.jammieWaitlistUrl.includes("?")?"&":"?")+"ref="+encodeURIComponent(CONFIG.jammieTag);
+  window.open(u,"_blank","noopener");
+  toast("Opening the Jammie waitlist ↗ (signup completes there)");
+}
+
+app.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;
+  const act=b.dataset.act;
+  if(act==="enter"){
+    track("cta_enter_clicked",{});
+    const el=document.querySelector(".modes");if(el)el.scrollIntoView({behavior:"smooth"});
+    toast("Pick a mode — any mode. No account needed 🎮");
+  }
+  else if(act==="open-mode"){
+    const mode=b.dataset.mode;track("mode_selected",{mode});
+    const next=STAGE_KEYS.find(s=>!stageDone(mode,s))||"easy";
+    S.mode=mode;S.stage=next;S._resumeStage=null;S.qIndex = (S._resumeMode===mode&&S._resumeStage===next)?S.qIndex:0;
+    if(stageDone(mode,next)&&next==="easy"&&STAGE_KEYS.every(s=>stageDone(mode,s))){S.view="result";S.playedMode=mode;if(!S.totals.mode||S.totals.mode!==mode){/* rebuild totals */const sc=blankSkills();STAGE_KEYS.forEach(st=>{const ss=S["stageSkills_"+mode+"_"+st];if(ss)SKILL_KEYS.forEach(k=>sc[k]+=ss[k]||0);});const pc=pctFor(sc,mode);S.totals={mode,archetype:pickArchetype(pc,{}).id,score:totalScorePercent(sc,mode),scores:sc};}save();render();scrollTop();track("mode_replayed_view",{mode});return;}
+    S.view="stageIntro";save();render();scrollTop();
+  }
+  else if(act==="play-challenge"){
+    const ch=S.challenge;if(!ch)return;
+    track("challenge_accepted",{mode:ch.mode});
+    const mode=ch.mode,stage=STAGE_KEYS.find(s=>!stageDone(mode,s))||"easy";
+    S.mode=mode;S.stage=stage;S._resumeMode=mode;S._resumeStage=stage;
+    /* start stage fresh for fairness */
+    S.qIndex=0;S.stageSkills=blankSkills();S.stageMax=stageMaxFor(mode,stage);S.stageCorrect=0;S._picked=null;S.view="question";S.playedMode=mode;
+    ALL_Q[mode][stage].forEach(q=>{delete q._opts;delete q._best;});
+    prepareQuestion();save();render();scrollTop();
+  }
+  else if(act==="start-stage"){storeStageSkillsResume();startStage(S.mode,S.stage);}
+  else if(act==="answer"){answerCurrent(parseInt(b.dataset.pos,10));}
+  else if(act==="next"){
+    if(S.qIndex>=ALL_Q[S.mode][S.stage].length-1){storeStageSkills(S.mode,S.stage,S.stageSkills);completeStage();}
+    else nextQuestion();
+  }
+  else if(act==="stage-continue"){
+    if(S.stage==="hard"){S.view="result";save();render();scrollTop();}
+    else{S.stage=STAGE_KEYS[STAGE_KEYS.indexOf(S.stage)+1];S.qIndex=0;S.stageSkills=blankSkills();S.stageMax=stageMaxFor(S.mode,S.stage);S.stageCorrect=0;S._picked=null;S.view="stageIntro";save();render();scrollTop();}
+  }
+  else if(act==="home"){S.view="home";save();render();scrollTop();}
+  else if(act==="share-result"){await doShare();}
+  else if(act==="download-card"){downloadCard();}
+  else if(act==="challenge-friend"){await challengeFriend();}
+  else if(act==="replay-mode"){const m=S.playedMode||S.mode;resetModeProgress(m);S.view="home";save();render();scrollTop();const t=setTimeout(()=>{S.mode=m;S.stage="easy";S.view="stageIntro";save();render();scrollTop();},50);}
+  else if(act==="other-modes"){S.view="home";save();render();scrollTop();}
+  else if(act==="waitlist"){waitlist();}
+});
+function storeStageSkillsResume(){/* startStage handles fresh/resume via S.qIndex + stageSkills */}
+function resetModeProgress(mode){delete S.progress[mode];["easy","medium","hard"].forEach(st=>{delete S["stageSkills_"+mode+"_"+st];delete S.lastStageScore[mode+":"+st];});if(S.totals.mode===mode)S.totals={mode:null,archetype:null,score:null,scores:null};}
+
+$("btn-home").addEventListener("click",()=>{S.view="home";save();render();scrollTop();});
+$("btn-reset").addEventListener("click",()=>{
+  if(!confirm("Reset all Marketing Mayhem progress? Stages, scores and your result will be cleared."))return;
+  try{localStorage.removeItem(SAVE_KEY);}catch(e){}
+  S=defaultState();save();render();scrollTop();toast("Progress reset. Fresh chaos awaits ↺");
+  track("progress_reset",{});
+});
+
+/* keyboard: 1-4 / A-D to answer, Enter to continue */
+document.addEventListener("keydown",e=>{
+  if(S.view!=="question")return;
+  if(S._picked!=null&&(e.key==="Enter"||e.key===" ")){e.preventDefault();const nb=document.querySelector('[data-act="next"]');if(nb)nb.click();return;}
+  if(S._picked!=null)return;
+  const map={"1":0,"2":1,"3":2,"4":3,"a":0,"b":1,"c":2,"d":3,"A":0,"B":1,"C":2,"D":3};
+  if(e.key in map){e.preventDefault();answerCurrent(map[e.key]);}
+});
+
+/* init */
+load();
+readChallenge();
+if(S.view==="result"&&!S.totals.mode)S.view="home";
+if(S.view==="question"&&!(validMode(S.mode)&&validStage(S.mode,S.stage))){S.view="home";}
+if(S.view==="stageIntro"&&!(validMode(S.mode)&&validStage(S.mode,S.stage))){S.view="home";}
+if(S.view==="question"){ /* resume mid-stage safely */ if(!S.stageSkills)S.stageSkills=blankSkills(); if(!S.stageMax)S.stageMax=stageMaxFor(S.mode,S.stage); prepareQuestion(); }
+render();
+track("homepage_visit",{view:S.view,challenge:!!S.challenge});
+</script>
+</body>
+</html>
